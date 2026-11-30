@@ -1,0 +1,379 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import ToolSwitcher from "../../components/ToolSwitcher.astro";
+import Permanent2faCallout from "../../components/Permanent2faCallout.astro";
+import Footer from "../../components/Footer.astro";
+
+const currentLang = "en";
+const t = useTranslations(currentLang);
+const pageTitle = "Google Authenticator Export Decoder — Extract Base32 Secrets Online";
+const pageDescription = "Decode Google Authenticator transfer QR codes (otpauth-migration://) locally in your browser to extract Base32 secret keys and individual 2FA QR codes.";
+const pageUrl = "https://realtotpgenerator.com/en/google-auth-export-decoder/";
+---
+
+<Layout
+  lang={currentLang}
+  title={pageTitle}
+  description={pageDescription}
+  canonical={pageUrl}
+  noindex={false}
+  includeHreflang={false}
+  breadcrumbs={[
+    { name: "Home", item: "https://realtotpgenerator.com/en/" },
+    { name: "More Tools", item: "https://realtotpgenerator.com/en/tools/" },
+    { name: "Google Auth Export Decoder", item: pageUrl }
+  ]}
+  isWebApplication={true}
+>
+  <Navbar lang={currentLang} t={t} />
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-[var(--border)] pt-24 pb-12">
+    <div class="mesh-gradient mesh-animate absolute inset-0 opacity-40"></div>
+    <div class="relative mx-auto max-w-[1200px] px-6">
+      <nav class="mb-6 text-xs text-[var(--text-muted)]" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/en/" class="no-underline transition-colors hover:text-[var(--text-secondary)]">Home</a></li>
+          <li><svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></li>
+          <li><a href="/en/tools/" class="no-underline transition-colors hover:text-[var(--text-secondary)]">More Tools</a></li>
+          <li><svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></li>
+          <li class="text-[var(--text-secondary)]">Google Auth Export Decoder</li>
+        </ol>
+      </nav>
+      <div class="mx-auto max-w-[760px]">
+        <p class="hero-animate mb-3 font-[var(--font-mono)] text-xs font-medium uppercase tracking-widest text-[var(--text-muted)]" style="--delay: 0ms">
+          100% Client-Side Migration Tool
+        </p>
+        <h1 class="hero-animate font-display mb-3 text-3xl tracking-tight text-[var(--text-primary)] sm:text-4xl" style="--delay: 100ms">
+          Google Authenticator Export Decoder
+        </h1>
+        <p class="hero-animate text-base leading-relaxed text-[var(--text-secondary)]" style="--delay: 200ms">
+          {pageDescription}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool Section -->
+  <section class="py-12">
+    <div class="mx-auto max-w-[1200px] px-6">
+      <div class="mx-auto max-w-[760px]">
+        <ToolSwitcher />
+
+        <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-card)]">
+          <div class="mb-4 flex flex-wrap items-center gap-3">
+            <label class="btn-lift inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-4 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-black">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              Upload Export QR Image
+              <input id="export-file-input" type="file" accept="image/*" class="hidden" />
+            </label>
+            <span class="inline-flex h-10 items-center rounded-[var(--radius-pill)] border border-dashed border-[var(--border)] px-3 text-xs text-[var(--text-muted)]">
+              Or paste screenshot (Ctrl+V)
+            </span>
+          </div>
+
+          <div class="mb-4">
+            <label for="export-uri-input" class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
+              Or paste <code class="font-mono">otpauth-migration://offline?data=...</code> URI
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="export-uri-input"
+                type="text"
+                placeholder="otpauth-migration://offline?data=..."
+                class="flex-1 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+              />
+              <button id="export-decode-btn" type="button" class="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--border-soft)]">
+                Decode
+              </button>
+            </div>
+          </div>
+
+          <p id="export-status" class="text-xs text-[var(--text-muted)]">
+            Decoded completely offline in your browser. Zero data is transmitted.
+          </p>
+
+          <div id="export-results" class="mt-6 space-y-4"></div>
+        </div>
+
+        <!-- Related 2FA Tools -->
+        <div class="mt-10">
+          <h2 class="font-heading mb-4 text-lg text-[var(--text-primary)]">Related 2FA Tools</h2>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <a href="/en/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">Online TOTP Generator</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Generate live 6/8-digit codes from extracted secrets.</span>
+            </a>
+            <a href="/en/totp-qr-scanner/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">TOTP QR Scanner</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Scan single 2FA QR codes with camera or image.</span>
+            </a>
+            <a href="/en/otpauth-qr-generator/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">otpauth:// QR Generator</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Create standalone downloadable 2FA QR codes.</span>
+            </a>
+          </div>
+          <Permanent2faCallout />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer lang={currentLang} t={t} />
+</Layout>
+
+<script>
+  import jsQR from 'jsqr';
+  import QRCode from 'qrcode';
+
+  const fileInput = document.getElementById('export-file-input') as HTMLInputElement;
+  const uriInput = document.getElementById('export-uri-input') as HTMLInputElement;
+  const decodeBtn = document.getElementById('export-decode-btn') as HTMLButtonElement;
+  const statusEl = document.getElementById('export-status') as HTMLParagraphElement;
+  const resultsEl = document.getElementById('export-results') as HTMLDivElement;
+
+  const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
+  function toBase32(bytes: Uint8Array): string {
+    let bits = 0;
+    let value = 0;
+    let output = '';
+    for (let i = 0; i < bytes.length; i++) {
+      value = (value << 8) | bytes[i];
+      bits += 8;
+      while (bits >= 5) {
+        output += BASE32_ALPHABET[(value >>> (bits - 5)) & 31];
+        bits -= 5;
+      }
+    }
+    if (bits > 0) {
+      output += BASE32_ALPHABET[(value << (5 - bits)) & 31];
+    }
+    return output;
+  }
+
+  function readVarint(buf: Uint8Array, offset: number): [number, number] {
+    let result = 0;
+    let shift = 0;
+    let pos = offset;
+    while (pos < buf.length) {
+      const b = buf[pos++];
+      result |= (b & 0x7f) << shift;
+      if ((b & 0x80) === 0) break;
+      shift += 7;
+    }
+    return [result, pos];
+  }
+
+  interface OtpEntry {
+    secret: string;
+    name: string;
+    issuer: string;
+    algorithm: string;
+    digits: number;
+    type: string;
+  }
+
+  function parseOtpParameters(buf: Uint8Array): OtpEntry {
+    const algos = ['SHA1', 'SHA1', 'SHA256', 'SHA512', 'MD5'];
+    const digitMap = [6, 6, 8];
+    const typeMap = ['totp', 'hotp', 'totp'];
+
+    let secretBytes = new Uint8Array(0);
+    let name = '';
+    let issuer = '';
+    let algorithm = 'SHA1';
+    let digits = 6;
+    let type = 'totp';
+
+    let pos = 0;
+    const decoder = new TextDecoder();
+    while (pos < buf.length) {
+      const [tag, nextPos] = readVarint(buf, pos);
+      pos = nextPos;
+      const field = tag >>> 3;
+      const wire = tag & 7;
+
+      if (wire === 2) {
+        const [len, dataStart] = readVarint(buf, pos);
+        const slice = buf.slice(dataStart, dataStart + len);
+        pos = dataStart + len;
+        if (field === 1) secretBytes = slice;
+        else if (field === 2) name = decoder.decode(slice);
+        else if (field === 3) issuer = decoder.decode(slice);
+      } else if (wire === 0) {
+        const [val, next] = readVarint(buf, pos);
+        pos = next;
+        if (field === 4) algorithm = algos[val] || 'SHA1';
+        else if (field === 5) digits = digitMap[val] || 6;
+        else if (field === 6) type = typeMap[val] || 'totp';
+      } else {
+        break;
+      }
+    }
+
+    return {
+      secret: toBase32(secretBytes),
+      name,
+      issuer,
+      algorithm,
+      digits,
+      type,
+    };
+  }
+
+  function decodeMigrationUri(uri: string): OtpEntry[] {
+    const parsed = new URL(uri.trim());
+    if (parsed.protocol !== 'otpauth-migration:') {
+      throw new Error('URI must start with otpauth-migration://');
+    }
+    const dataParam = parsed.searchParams.get('data');
+    if (!dataParam) throw new Error('Missing data parameter');
+
+    const b64 = dataParam.replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+
+    const entries: OtpEntry[] = [];
+    let pos = 0;
+    while (pos < bytes.length) {
+      const [tag, nextPos] = readVarint(bytes, pos);
+      pos = nextPos;
+      const field = tag >>> 3;
+      const wire = tag & 7;
+      if (wire === 2) {
+        const [len, dataStart] = readVarint(bytes, pos);
+        const slice = bytes.slice(dataStart, dataStart + len);
+        pos = dataStart + len;
+        if (field === 1) {
+          entries.push(parseOtpParameters(slice));
+        }
+      } else if (wire === 0) {
+        const [, next] = readVarint(bytes, pos);
+        pos = next;
+      } else {
+        break;
+      }
+    }
+    return entries;
+  }
+
+  async function renderEntries(uri: string) {
+    resultsEl.innerHTML = '';
+    try {
+      const entries = decodeMigrationUri(uri);
+      if (entries.length === 0) {
+        statusEl.textContent = 'No accounts found in migration payload.';
+        return;
+      }
+      statusEl.textContent = `Extracted ${entries.length} account(s) locally.`;
+
+      for (const entry of entries) {
+        const label = entry.issuer
+          ? `${encodeURIComponent(entry.issuer)}:${encodeURIComponent(entry.name || 'Account')}`
+          : encodeURIComponent(entry.name || 'Account');
+        const params = new URLSearchParams({
+          secret: entry.secret,
+          algorithm: entry.algorithm,
+          digits: String(entry.digits),
+        });
+        if (entry.issuer) params.set('issuer', entry.issuer);
+        const singleUri = `otpauth://${entry.type}/${label}?${params.toString()}`;
+
+        const card = document.createElement('div');
+        card.className = 'flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg)] p-4';
+
+        const info = document.createElement('div');
+        info.className = 'flex-1 min-w-0 space-y-2';
+        info.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-semibold text-[var(--text-primary)]">${entry.issuer || 'Unknown Issuer'}</span>
+            <span class="text-xs text-[var(--text-secondary)]">${entry.name || ''}</span>
+            <span class="rounded bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent-deep)]">${entry.algorithm} / ${entry.digits}d</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <code class="break-all rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)]">${entry.secret}</code>
+          </div>
+        `;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'rounded border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--border-soft)]';
+        copyBtn.textContent = 'Copy Secret';
+        copyBtn.addEventListener('click', async () => {
+          await navigator.clipboard.writeText(entry.secret);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy Secret'; }, 1500);
+        });
+        info.querySelector('.flex.items-center.gap-2')?.appendChild(copyBtn);
+
+        const qrCanvas = document.createElement('canvas');
+        qrCanvas.className = 'rounded bg-white p-1.5 shrink-0';
+        await QRCode.toCanvas(qrCanvas, singleUri, { width: 112, margin: 1 });
+
+        card.appendChild(info);
+        card.appendChild(qrCanvas);
+        resultsEl.appendChild(card);
+      }
+    } catch (err) {
+      statusEl.textContent = err instanceof Error ? err.message : 'Invalid otpauth-migration:// URI.';
+    }
+  }
+
+  async function scanBlob(blob: Blob) {
+    statusEl.textContent = 'Scanning export QR image...';
+    try {
+      const img = new Image();
+      const objUrl = URL.createObjectURL(blob);
+      img.src = objUrl;
+      await img.decode();
+      URL.revokeObjectURL(objUrl);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(img, 0, 0);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const code = jsQR(imageData.data, imageData.width, imageData.height);
+      if (code?.data) {
+        uriInput.value = code.data;
+        await renderEntries(code.data);
+      } else {
+        statusEl.textContent = 'No QR code detected in image.';
+      }
+    } catch {
+      statusEl.textContent = 'Error reading image.';
+    }
+  }
+
+  fileInput.addEventListener('change', (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (file) scanBlob(file);
+  });
+
+  document.addEventListener('paste', (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) scanBlob(file);
+        break;
+      }
+    }
+  });
+
+  decodeBtn.addEventListener('click', () => {
+    if (uriInput.value.trim()) renderEntries(uriInput.value);
+  });
+
+  if (window.location.hash.startsWith('#uri=')) {
+    const initialUri = decodeURIComponent(window.location.hash.slice(5));
+    uriInput.value = initialUri;
+    renderEntries(initialUri);
+  }
+</script>

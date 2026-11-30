@@ -1,0 +1,194 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import ToolSwitcher from "../../components/ToolSwitcher.astro";
+import Permanent2faCallout from "../../components/Permanent2faCallout.astro";
+import Footer from "../../components/Footer.astro";
+
+const currentLang = "en";
+const t = useTranslations(currentLang);
+const pageTitle = "otpauth:// URI & 2FA QR Code Generator — Download PNG";
+const pageDescription = "Turn any Base32 secret key, issuer, and account label into a standard scannable otpauth:// 2FA QR code and downloadable PNG — 100% client-side.";
+const pageUrl = "https://realtotpgenerator.com/en/otpauth-qr-generator/";
+---
+
+<Layout
+  lang={currentLang}
+  title={pageTitle}
+  description={pageDescription}
+  canonical={pageUrl}
+  noindex={false}
+  includeHreflang={false}
+  breadcrumbs={[
+    { name: "Home", item: "https://realtotpgenerator.com/en/" },
+    { name: "More Tools", item: "https://realtotpgenerator.com/en/tools/" },
+    { name: "otpauth:// QR Generator", item: pageUrl }
+  ]}
+  isWebApplication={true}
+>
+  <Navbar lang={currentLang} t={t} />
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-[var(--border)] pt-24 pb-12">
+    <div class="mesh-gradient mesh-animate absolute inset-0 opacity-40"></div>
+    <div class="relative mx-auto max-w-[1200px] px-6">
+      <nav class="mb-6 text-xs text-[var(--text-muted)]" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/en/" class="no-underline transition-colors hover:text-[var(--text-secondary)]">Home</a></li>
+          <li><svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></li>
+          <li><a href="/en/tools/" class="no-underline transition-colors hover:text-[var(--text-secondary)]">More Tools</a></li>
+          <li><svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></li>
+          <li class="text-[var(--text-secondary)]">otpauth:// QR Generator</li>
+        </ol>
+      </nav>
+      <div class="mx-auto max-w-[760px]">
+        <p class="hero-animate mb-3 font-[var(--font-mono)] text-xs font-medium uppercase tracking-widest text-[var(--text-muted)]" style="--delay: 0ms">
+          100% Client-Side QR Builder
+        </p>
+        <h1 class="hero-animate font-display mb-3 text-3xl tracking-tight text-[var(--text-primary)] sm:text-4xl" style="--delay: 100ms">
+          otpauth:// URI &amp; 2FA QR Code Generator
+        </h1>
+        <p class="hero-animate text-base leading-relaxed text-[var(--text-secondary)]" style="--delay: 200ms">
+          {pageDescription}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool Section -->
+  <section class="py-12">
+    <div class="mx-auto max-w-[1200px] px-6">
+      <div class="mx-auto max-w-[720px]">
+        <ToolSwitcher />
+
+        <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-card)]">
+          <div class="grid gap-6 md:grid-cols-2">
+            <div class="space-y-4">
+              <div>
+                <label for="qr-secret" class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">Base32 Secret Key *</label>
+                <input id="qr-secret" type="text" value="JBSWY3DPEHPK3PXP" placeholder="e.g. JBSWY3DPEHPK3PXP" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none" />
+              </div>
+              <div>
+                <label for="qr-issuer" class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">Issuer (Service Name)</label>
+                <input id="qr-issuer" type="text" value="ExampleApp" placeholder="e.g. GitHub" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none" />
+              </div>
+              <div>
+                <label for="qr-account" class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">Account Label (Email / Username)</label>
+                <input id="qr-account" type="text" value="user@example.com" placeholder="e.g. alice@example.com" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label for="qr-algo" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">Algorithm</label>
+                  <select id="qr-algo" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-2 text-xs text-[var(--text-primary)]">
+                    <option value="SHA1">SHA1</option>
+                    <option value="SHA256">SHA256</option>
+                    <option value="SHA512">SHA512</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="qr-digits" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">Digits</label>
+                  <select id="qr-digits" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-2 text-xs text-[var(--text-primary)]">
+                    <option value="6">6</option>
+                    <option value="8">8</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="qr-period" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]">Period (s)</label>
+                  <input id="qr-period" type="number" value="30" min="15" max="120" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 py-2 text-xs text-[var(--text-primary)]" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg)] p-5">
+              <canvas id="qr-canvas" class="rounded bg-white p-2"></canvas>
+              <div class="mt-4 flex flex-wrap justify-center gap-2">
+                <a id="qr-download" download="totp-qr.png" class="btn-lift inline-flex cursor-pointer items-center rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-4 py-2 text-xs font-medium text-white no-underline hover:opacity-90 dark:bg-white dark:text-black">
+                  Download PNG
+                </a>
+                <button id="qr-copy-uri" type="button" class="inline-flex items-center rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--border-soft)]">
+                  Copy URI
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <span class="mb-1 block text-xs text-[var(--text-muted)]">Generated otpauth:// URI</span>
+            <code id="qr-uri-output" class="block break-all rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono text-[11px] text-[var(--text-secondary)]"></code>
+          </div>
+        </div>
+
+        <!-- Related 2FA Tools -->
+        <div class="mt-10">
+          <h2 class="font-heading mb-4 text-lg text-[var(--text-primary)]">Related 2FA Tools</h2>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <a href="/en/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">Online TOTP Generator</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Verify live 6/8-digit codes for your secret.</span>
+            </a>
+            <a href="/en/totp-qr-scanner/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">TOTP QR Scanner</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Read any 2FA QR image or webcam feed.</span>
+            </a>
+            <a href="/en/google-auth-export-decoder/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">Google Auth Export Decoder</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Decode Google Authenticator transfer QR codes.</span>
+            </a>
+          </div>
+          <Permanent2faCallout />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer lang={currentLang} t={t} />
+</Layout>
+
+<script>
+  import QRCode from 'qrcode';
+
+  const secretEl = document.getElementById('qr-secret') as HTMLInputElement;
+  const issuerEl = document.getElementById('qr-issuer') as HTMLInputElement;
+  const accountEl = document.getElementById('qr-account') as HTMLInputElement;
+  const algoEl = document.getElementById('qr-algo') as HTMLSelectElement;
+  const digitsEl = document.getElementById('qr-digits') as HTMLSelectElement;
+  const periodEl = document.getElementById('qr-period') as HTMLInputElement;
+  const canvas = document.getElementById('qr-canvas') as HTMLCanvasElement;
+  const downloadLink = document.getElementById('qr-download') as HTMLAnchorElement;
+  const uriOutput = document.getElementById('qr-uri-output') as HTMLElement;
+  const copyUriBtn = document.getElementById('qr-copy-uri') as HTMLButtonElement;
+
+  async function renderQR() {
+    const secret = secretEl.value.trim().replace(/\s+/g, '').toUpperCase();
+    const issuer = issuerEl.value.trim();
+    const account = accountEl.value.trim() || 'Account';
+    const label = issuer ? `${encodeURIComponent(issuer)}:${encodeURIComponent(account)}` : encodeURIComponent(account);
+
+    const params = new URLSearchParams();
+    params.set('secret', secret || 'JBSWY3DPEHPK3PXP');
+    if (issuer) params.set('issuer', issuer);
+    params.set('algorithm', algoEl.value);
+    params.set('digits', digitsEl.value);
+    params.set('period', periodEl.value || '30');
+
+    const uri = `otpauth://totp/${label}?${params.toString()}`;
+    uriOutput.textContent = uri;
+
+    await QRCode.toCanvas(canvas, uri, { width: 200, margin: 2 });
+    downloadLink.href = canvas.toDataURL('image/png');
+  }
+
+  [secretEl, issuerEl, accountEl, algoEl, digitsEl, periodEl].forEach((el) => {
+    el.addEventListener('input', renderQR);
+    el.addEventListener('change', renderQR);
+  });
+
+  copyUriBtn.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(uriOutput.textContent || '');
+    copyUriBtn.textContent = 'Copied!';
+    setTimeout(() => { copyUriBtn.textContent = 'Copy URI'; }, 1500);
+  });
+
+  renderQR();
+</script>

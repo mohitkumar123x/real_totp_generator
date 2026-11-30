@@ -1,4 +1,6 @@
 ---
+import ToolSwitcher from "./ToolSwitcher.astro";
+
 interface Props {
   lang?: string;
   t?: (key: string) => string;
@@ -15,6 +17,8 @@ const { lang = "en", t = (k: string) => k } = Astro.props;
       <h2 class="font-heading mb-8 text-2xl tracking-tight text-[var(--text-primary)]">
         {t("generator.title")}
       </h2>
+
+      {lang === "en" && <ToolSwitcher />}
 
       <!-- QR Scanner -->
       <div id="qr-section" class="mb-6 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-card)]">

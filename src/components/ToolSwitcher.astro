@@ -1,0 +1,34 @@
+---
+const currentPath = Astro.url.pathname;
+
+const toolPills = [
+  { href: "/en/", label: "TOTP Generator" },
+  { href: "/en/totp-qr-scanner/", label: "QR Scanner" },
+  { href: "/en/otpauth-qr-generator/", label: "QR Generator" },
+  { href: "/en/google-auth-export-decoder/", label: "Auth Export Decoder" },
+];
+---
+
+<nav class="mb-6 flex flex-wrap items-center gap-2" aria-label="2FA Tools Switcher">
+  {toolPills.map((tool) => {
+    const isActive = currentPath === tool.href || (tool.href !== "/en/" && currentPath.startsWith(tool.href));
+    return (
+      <a
+        href={tool.href}
+        class={`inline-flex items-center rounded-[var(--radius-pill)] border px-3 py-1.5 text-xs font-medium no-underline transition-colors ${
+          isActive
+            ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white dark:border-white dark:bg-white dark:text-black"
+            : "border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:bg-[var(--border-soft)] hover:text-[var(--text-primary)]"
+        }`}
+      >
+        {tool.label}
+      </a>
+    );
+  })}
+  <a
+    href="/en/tools/"
+    class="ml-auto inline-flex items-center px-2 py-1 text-xs font-medium text-[var(--accent)] no-underline hover:underline"
+  >
+    All Tools &rarr;
+  </a>
+</nav>

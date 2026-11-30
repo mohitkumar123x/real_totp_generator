@@ -8,7 +8,7 @@ const { lang = "en", t = (k: string) => k } = Astro.props;
 
 <footer class="border-t border-[var(--border)] bg-[var(--bg)]" data-animate="fade-up">
   <div class="mx-auto max-w-[1200px] px-6 py-12">
-    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
       <div class="sm:col-span-2 lg:col-span-1">
         <a href={`/${lang}/`} class="mb-4 flex items-center gap-2 text-[var(--text-primary)] no-underline">
           <svg class="h-5 w-5" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -25,6 +25,17 @@ const { lang = "en", t = (k: string) => k } = Astro.props;
         <p class="mt-2 max-w-[280px] text-xs leading-relaxed text-[var(--text-muted)]">
           {t("footer.privacy")}
         </p>
+      </div>
+
+      <div>
+        <h4 class="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Tools</h4>
+        <ul class="flex flex-col gap-2">
+          <li><a href="/en/tools/" class="text-xs text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text-primary)]">All 2FA Tools</a></li>
+          <li><a href="/en/" class="text-xs text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text-primary)]">Online TOTP Generator</a></li>
+          <li><a href="/en/totp-qr-scanner/" class="text-xs text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text-primary)]">TOTP QR Code Scanner</a></li>
+          <li><a href="/en/otpauth-qr-generator/" class="text-xs text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text-primary)]">otpauth:// QR Generator</a></li>
+          <li><a href="/en/google-auth-export-decoder/" class="text-xs text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text-primary)]">Google Auth Export Decoder</a></li>
+        </ul>
       </div>
 
       <div>
