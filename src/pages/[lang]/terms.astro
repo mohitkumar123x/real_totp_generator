@@ -21,6 +21,8 @@ const t = useTranslations(currentLang);
   lang={currentLang}
   title={t("terms.title")}
   description={t("terms.p2")}
+  noindex={currentLang !== "en"}
+  includeHreflang={false}
   breadcrumbs={[
     { name: t("blog.nav.home") || "Home", item: `https://realtotpgenerator.com/${currentLang}/` },
     { name: t("footer.terms"), item: `https://realtotpgenerator.com/${currentLang}/terms/` }

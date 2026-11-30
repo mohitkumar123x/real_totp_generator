@@ -21,6 +21,8 @@ const t = useTranslations(currentLang);
   lang={currentLang}
   title={t("contact.title")}
   description={t("contact.p1")}
+  noindex={currentLang !== "en"}
+  includeHreflang={false}
   breadcrumbs={[
     { name: t("blog.nav.home") || "Home", item: `https://realtotpgenerator.com/${currentLang}/` },
     { name: t("footer.contact"), item: `https://realtotpgenerator.com/${currentLang}/contact/` }
@@ -82,7 +84,7 @@ const t = useTranslations(currentLang);
             <p class="mb-3 text-sm leading-relaxed text-[var(--text-secondary)]">
               {t("contact.p3")}
             </p>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] no-underline transition-colors hover:underline">
+            <a href="https://github.com/mohitkumar123x/real_totp_generator" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] no-underline transition-colors hover:underline">
               GitHub
               <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />

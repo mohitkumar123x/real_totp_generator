@@ -9,6 +9,7 @@ interface Props {
   lang?: Lang;
   canonical?: string;
   noindex?: boolean;
+  includeHreflang?: boolean;
   breadcrumbs?: Array<{ name: string; item: string }>;
   isWebApplication?: boolean;
   faqList?: Array<{ q: string; a: string }>;
@@ -20,6 +21,7 @@ const {
   lang = defaultLang,
   canonical,
   noindex = false,
+  includeHreflang = true,
   breadcrumbs,
   isWebApplication = true,
   faqList,
@@ -60,14 +62,14 @@ const pageUrl = canonical || `${baseUrl}/${lang}${targetPath}`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="TOTP Generator" />
-    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
     <link rel="canonical" href={pageUrl} />
 
-    <!-- Hreflang for all languages (only for indexable pages) -->
-    {!noindex && Object.keys(languages).map((l) => (
+    <!-- Hreflang for all languages (only for indexable pages with alternate translations) -->
+    {!noindex && includeHreflang && Object.keys(languages).map((l) => (
       <link rel="alternate" hreflang={l} href={`${baseUrl}/${l}${targetPath}`} />
     ))}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={`${baseUrl}/en${targetPath}`} />}
+    {!noindex && includeHreflang && <link rel="alternate" hreflang="x-default" href={`${baseUrl}/en${targetPath}`} />}
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />

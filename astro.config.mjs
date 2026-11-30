@@ -19,9 +19,12 @@ export default defineConfig({
         if (page.includes('/404') || page.includes('/500')) {
           return false;
         }
-        // Exclude low-value utility and legal boilerplate pages
-        const lowValuePaths = ['/about', '/contact', '/disclaimer', '/privacy', '/terms'];
-        if (lowValuePaths.some((path) => page.includes(path))) {
+        // Exclude non-English legal/contact pages
+        const legalContactPaths = ['/privacy/', '/terms/', '/contact/', '/disclaimer/'];
+        if (
+          legalContactPaths.some((path) => page.endsWith(path)) &&
+          !page.startsWith('https://realtotpgenerator.com/en/')
+        ) {
           return false;
         }
         return true;
@@ -60,6 +63,7 @@ export default defineConfig({
       priority: 0.7,
       lastmod: new Date(),
       serialize(item) {
+        const trustAndLegalPaths = ['/about', '/contact', '/disclaimer', '/privacy', '/terms'];
         if (item.url === 'https://realtotpgenerator.com/en/') {
           item.priority = 1.0;
           item.changefreq = 'daily';
@@ -69,6 +73,9 @@ export default defineConfig({
         } else if (item.url.endsWith('/blog/')) {
           item.priority = 0.7;
           item.changefreq = 'weekly';
+        } else if (trustAndLegalPaths.some((path) => item.url.includes(path))) {
+          item.priority = 0.5;
+          item.changefreq = 'monthly';
         } else {
           item.priority = 0.9;
           item.changefreq = 'weekly';
