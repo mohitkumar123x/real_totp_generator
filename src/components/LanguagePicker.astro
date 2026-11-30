@@ -5,10 +5,12 @@ import { getLangFromUrl } from "../i18n/utils";
 const lang = getLangFromUrl(Astro.url);
 const currentFlag = languages[lang]?.countryCode || "un";
 
-// Preserve current subpath (e.g. /blog/, /about/) when switching languages
+// Preserve current subpath (e.g. /blog/, /about/) when switching languages,
+// but fall back to /blog/ for English-only standalone blog articles.
 const rawSubpath = Astro.url.pathname.replace(new RegExp(`^\\/${lang}(\\/|$)`), "/");
 const subpath = rawSubpath.startsWith("/") ? rawSubpath : `/${rawSubpath}`;
 const targetPath = subpath === "/" ? "/" : subpath;
+const isEnglishOnlyBlogArticle = targetPath.startsWith("/blog/") && targetPath !== "/blog/";
 ---
 
 <div class="relative" id="lang-picker-wrapper">
@@ -35,9 +37,11 @@ const targetPath = subpath === "/" ? "/" : subpath;
     id="lang-picker-dropdown"
     class="absolute right-0 top-full z-50 mt-2 hidden max-h-[400px] w-[220px] overflow-y-auto rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] py-1 shadow-[var(--shadow-card-hover)]"
   >
-    {Object.entries(languages).map(([code, { name, countryCode }]) => (
+    {Object.entries(languages).map(([code, { name, countryCode }]) => {
+      const langHref = isEnglishOnlyBlogArticle && code !== lang ? `/${code}/blog/` : `/${code}${targetPath}`;
+      return (
       <a
-        href={`/${code}${targetPath}`}
+        href={langHref}
         class={`flex items-center gap-2.5 px-3 py-2 text-xs no-underline transition-colors hover:bg-[var(--border-soft)] ${code === lang ? 'bg-[var(--border-soft)] font-medium text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'}`}
         lang={code}
       >
@@ -57,7 +61,8 @@ const targetPath = subpath === "/" ? "/" : subpath;
           </svg>
         )}
       </a>
-    ))}
+      );
+    })}
   </div>
 </div>
 
