@@ -13,68 +13,86 @@ const pageUrl = "https://realtotpgenerator.com/en/blog/best-authenticator-apps/"
 const apps = [
   {
     name: "1Password",
-    sync: "Yes (all devices)",
-    desktop: "Windows, macOS, Linux",
-    backup: "Encrypted cloud + Emergency Kit",
-    price: "Paid (from $2.99/mo)",
-    bestFor: "All-in-one password + 2FA workflow",
+    badge: "Editor's Choice",
+    platformsSync: "All devices (Windows, macOS, Linux, iOS, Android, Browser) — real-time cloud sync",
+    securitySpecs: "Zero-knowledge E2EE; closed-source; autofills TOTP + Passkeys; Travel Mode",
+    backupExport: "Encrypted cloud + printable Emergency Kit; exports .1pux / CSV with raw TOTP secrets",
+    priceLimit: "<strong>$2.99/mo</strong> (1st yr promo) or <strong>$3.99/mo</strong> standard (billed annually); 14-day trial, no free tier",
+    price: "$2.99–$3.99/mo",
+    bestFor: "Seamless password + 2FA autofill across desktop & mobile",
+    actionLabel: "Visit 1Password",
     href: "/go/1password",
     pros: "Seamless browser autofill for TOTP codes, polished Windows/macOS/mobile apps, and strong travel mode & family sharing.",
     cons: "No permanent free tier; stores passwords and TOTP secrets in the same vault unless separated."
   },
   {
     name: "Bitwarden",
-    sync: "Yes (all devices)",
-    desktop: "Windows, macOS, Linux",
-    backup: "Encrypted cloud + JSON export",
-    price: "Free / $10/yr Premium (TOTP)",
-    bestFor: "Open-source value & self-hosters",
+    badge: "Best Value",
+    platformsSync: "All devices (Windows, macOS, Linux, iOS, Android, Web) — real-time sync or self-hosted",
+    securitySpecs: "Zero-knowledge E2EE; <strong>100% open-source</strong>; supports TOTP + Passkeys + self-hosting",
+    backupExport: "Encrypted cloud + encrypted/plain JSON & CSV export (includes TOTP seeds)",
+    priceLimit: "<strong>Free</strong> (unlimited passwords; separate free Bitwarden Authenticator app); <strong>$19.80/yr ($1.65/mo)</strong> Premium unlocks vault TOTP",
+    price: "Free / $19.80/yr",
+    bestFor: "Open-source transparency, Linux users & self-hosters",
+    actionLabel: "Visit Bitwarden",
     href: "/go/bitwarden",
-    pros: "Open-source, independently audited, very affordable Premium tier ($10/yr) for built-in TOTP, and easy unencrypted/encrypted exports.",
+    pros: "Open-source, independently audited, very affordable Premium tier ($19.80/yr) for built-in TOTP, and easy unencrypted/encrypted exports.",
     cons: "Built-in TOTP code generation requires Premium (though Bitwarden Authenticator standalone app is free)."
   },
   {
     name: "Proton Pass",
-    sync: "Yes (all devices)",
-    desktop: "Windows, macOS, Linux, Web",
-    backup: "End-to-end encrypted cloud",
-    price: "Free (limited) / Paid",
-    bestFor: "Privacy-first users in Proton ecosystem",
+    badge: "Best Privacy",
+    platformsSync: "All devices (Windows, macOS, Linux, iOS, Android, Web) — real-time cloud sync",
+    securitySpecs: "End-to-end encrypted (including metadata); <strong>open-source</strong> apps; built-in email aliases",
+    backupExport: "E2EE cloud sync + encrypted PGP / JSON export (retains TOTP secrets)",
+    priceLimit: "<strong>Free</strong> (up to <strong>3 TOTP items</strong>); <strong>Pass Plus $1.99/mo</strong> 1st yr ($23.88), then <strong>$2.99/mo</strong> ($35.88/yr) for unlimited 2FA",
+    price: "Free (3 TOTP) / $1.99–$2.99/mo",
+    bestFor: "Privacy-first users wanting E2EE + hide-my-email aliases",
+    actionLabel: "Visit Proton Pass",
     href: "/go/protonpass",
     pros: "Zero-knowledge encryption from Switzerland, built-in email aliases, and clean cross-platform desktop and mobile apps.",
-    cons: "Free plan limits the number of built-in 2FA secrets compared to paid tiers."
+    cons: "Free plan limits built-in 2FA secrets to 3 TOTP items."
   },
   {
     name: "Google Authenticator",
-    sync: "Yes (Google Account)",
-    desktop: "No (Mobile only)",
-    backup: "Google Cloud sync",
-    price: "Free",
-    bestFor: "Simple mobile-only 2FA",
+    badge: null,
+    platformsSync: "Mobile only (iOS, Android) — optional Google Account cloud sync",
+    securitySpecs: "Encrypted in transit & at rest (not zero-knowledge E2EE when cloud-synced); biometric lock",
+    backupExport: 'Google Cloud sync or offline QR batch export (<code>otpauth-migration://</code> — <a href="/en/google-auth-export-decoder/" class="font-medium text-[var(--accent)] hover:underline">Export Decoder</a>)',
+    priceLimit: "<strong>100% Free</strong> (unlimited TOTP codes)",
+    price: "100% Free",
+    bestFor: "Beginners wanting a simple, free mobile-only app",
+    actionLabel: "Get Google Auth",
     href: "/go/google-authenticator",
     pros: "Completely free, lightweight, and supported everywhere. QR batch export makes migrating devices straightforward.",
     cons: "No Windows or macOS desktop app; cloud sync ties 2FA recovery to your Google account security."
   },
   {
     name: "Microsoft Authenticator",
-    sync: "Yes (Microsoft Account)",
-    desktop: "No (Mobile only)",
-    backup: "iCloud / Microsoft Cloud",
-    price: "Free",
-    bestFor: "Microsoft 365 & Entra ID accounts",
+    badge: null,
+    platformsSync: "Mobile only (iOS, Android) — iCloud (iOS) or Microsoft Account (Android) backup",
+    securitySpecs: "Dedicated 2FA & Passkey authenticator (no longer a password manager); supports passwordless Microsoft sign-ins",
+    backupExport: "Encrypted iCloud / Microsoft cloud backup; <strong>no bulk secret export</strong> (strict lock-in)",
+    priceLimit: "<strong>100% Free</strong> (unlimited TOTP codes)",
+    price: "100% Free",
+    bestFor: "Microsoft 365, Azure / Entra ID & Windows work accounts",
+    actionLabel: "Get Microsoft Auth",
     href: "/go/microsoft-authenticator",
     pros: "Free, supports push approvals for Microsoft accounts, and handles standard TOTP codes reliably.",
-    cons: "No desktop app; cloud backup/restore between iOS and Android can be inconsistent."
+    cons: "No desktop app; no bulk secret export and cloud backup/restore between iOS and Android can be inconsistent."
   },
   {
-    name: "YubiKey (with Yubico Authenticator)",
-    sync: "Manual across keys",
-    desktop: "Windows, macOS, Linux (USB/NFC)",
-    backup: "Backup hardware key required",
-    price: "$29–$75+ one-time",
-    bestFor: "Maximum phishing-resistant security",
+    name: "YubiKey 5 Series",
+    badge: "Best Hardware",
+    platformsSync: "Cross-platform via USB-C / USB-A / NFC (Windows, macOS, Linux, iOS, Android) via Yubico Authenticator",
+    securitySpecs: "Hardware-bound secrets (never leave the chip); phishing-resistant FIDO2 + <strong>up to 64 TOTP slots</strong>",
+    backupExport: "<strong>No secret extraction</strong> (by design); requires registering a <strong>2nd backup YubiKey</strong>",
+    priceLimit: "<strong>$55+ one-time</strong> (YubiKey 5 Series; ~$25–$29 Security Key Series lacks OATH-TOTP)",
+    price: "$55+ one-time",
+    bestFor: "High-value crypto, developer & admin accounts",
+    actionLabel: "View YubiKeys",
     href: "/go/yubikey",
-    pros: "Secrets never leave the hardware chip; supports FIDO2/WebAuthn passkeys alongside hardware-backed TOTP.",
+    pros: "Secrets never leave the hardware chip; supports FIDO2/WebAuthn passkeys alongside up to 64 hardware-backed TOTP slots.",
     cons: "Requires carrying a physical key and buying a second backup key in case the primary is lost."
   }
 ];
@@ -157,37 +175,58 @@ const apps = [
             2026 Authenticator &amp; Password Manager Comparison
           </h2>
 
-          <div class="mb-8 overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border)]">
-            <table class="w-full text-left text-sm">
+          <div class="mb-3 overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border)]">
+            <table class="w-full min-w-[920px] text-left text-xs sm:text-sm">
               <thead>
                 <tr class="border-b border-[var(--border)] bg-[var(--bg)]">
                   <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">App / Device</th>
-                  <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Cross-Device Sync</th>
-                  <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Desktop / Windows Support</th>
-                  <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Cloud Backup</th>
-                  <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Price</th>
-                  <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Best For</th>
+                  <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Platforms &amp; Sync</th>
+                  <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">2FA &amp; Security Specs</th>
+                  <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Backup &amp; Secret Export</th>
+                  <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">2026 Price &amp; Free TOTP Limit</th>
+                  <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Best For &amp; Action</th>
                 </tr>
               </thead>
               <tbody>
                 {apps.map((app, i) => (
-                  <tr class={i < apps.length - 1 ? "border-b border-[var(--border-soft)]" : ""}>
-                    <td class="px-4 py-3 font-medium text-[var(--text-primary)]">
+                  <tr class={`align-top ${i < apps.length - 1 ? "border-b border-[var(--border-soft)]" : ""}`}>
+                    <td class="px-4 py-3.5 font-medium text-[var(--text-primary)]">
                       {/* TODO: Add "sponsored" back to rel once real affiliate links are inserted */}
                       <a href={app.href} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] no-underline hover:underline">
                         {app.name}
                       </a>
+                      {app.badge && (
+                        <div class="mt-1.5">
+                          <span class="inline-block rounded-[var(--radius-pill-category)] bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--accent-deep)]">
+                            {app.badge}
+                          </span>
+                        </div>
+                      )}
                     </td>
-                    <td class="px-4 py-3 text-[var(--text-secondary)]">{app.sync}</td>
-                    <td class="px-4 py-3 text-[var(--text-secondary)]">{app.desktop}</td>
-                    <td class="px-4 py-3 text-[var(--text-secondary)]">{app.backup}</td>
-                    <td class="px-4 py-3 text-[var(--text-secondary)]">{app.price}</td>
-                    <td class="px-4 py-3 text-[var(--text-secondary)]">{app.bestFor}</td>
+                    <td class="px-4 py-3.5 leading-relaxed text-[var(--text-secondary)]">{app.platformsSync}</td>
+                    <td class="px-4 py-3.5 leading-relaxed text-[var(--text-secondary)]" set:html={app.securitySpecs} />
+                    <td class="px-4 py-3.5 leading-relaxed text-[var(--text-secondary)]" set:html={app.backupExport} />
+                    <td class="px-4 py-3.5 leading-relaxed text-[var(--text-secondary)]" set:html={app.priceLimit} />
+                    <td class="px-4 py-3.5 leading-relaxed text-[var(--text-secondary)]">
+                      <p class="mb-2.5">{app.bestFor}</p>
+                      {/* TODO: Add "sponsored" back to rel once real affiliate links are inserted */}
+                      <a
+                        href={app.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-lift inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-3 py-1.5 text-[11px] font-medium text-white no-underline transition-opacity hover:opacity-90 dark:bg-white dark:text-black"
+                      >
+                        {app.actionLabel} &rarr;
+                      </a>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p class="mb-8 text-xs text-[var(--text-faint)]">
+            Prices reflect standard annual billing in USD as of 2026; check each provider's site for current promotions.
+          </p>
 
           <h2 class="font-display mb-4 text-2xl tracking-tight text-[var(--text-primary)]">
             Detailed Pros &amp; Cons
