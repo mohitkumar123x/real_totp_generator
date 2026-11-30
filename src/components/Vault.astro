@@ -1,4 +1,6 @@
 ---
+import Permanent2faCallout from "./Permanent2faCallout.astro";
+
 interface Props {
   lang?: string;
   t?: (key: string) => string;
@@ -21,6 +23,7 @@ const { lang = "en", t = (k: string) => k } = Astro.props;
       <div id="vault-entries" class="flex flex-col gap-2" data-t-load={t("vault.load")} data-t-empty={t("vault.empty")}>
         <p class="text-sm text-[var(--text-muted)]">{t("vault.empty")}</p>
       </div>
+      {lang === "en" && <Permanent2faCallout />}
     </div>
   </div>
 </section>

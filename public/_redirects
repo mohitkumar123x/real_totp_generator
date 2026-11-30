@@ -1,2 +1,8 @@
-# Cloudflare Pages 301 Redirects
-/  /en/  301
+# Cloudflare Pages Redirects
+/                              /en/                                                                301
+/go/1password                  https://1password.com/                                              302
+/go/protonpass                 https://proton.me/pass                                              302
+/go/bitwarden                  https://bitwarden.com/                                              302
+/go/yubikey                    https://www.yubico.com/                                             302
+/go/google-authenticator       https://support.google.com/accounts/answer/1066447                  302
+/go/microsoft-authenticator    https://www.microsoft.com/en-us/security/mobile-authenticator-app   302

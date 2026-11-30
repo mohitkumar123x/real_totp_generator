@@ -1,12 +1,53 @@
 // @ts-check
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
+/** Serves `/go/*` rules from `public/_redirects` in `astro dev` and `astro preview`. */
+function cloudflareRedirectsDevPlugin() {
+  /** @param {import('vite').Connect.Server} middlewares */
+  const applyRedirects = (middlewares) => {
+    middlewares.use((req, res, next) => {
+      const urlPath = req.url?.split('?')[0];
+      if (!urlPath || !urlPath.startsWith('/go/')) {
+        return next();
+      }
+      const redirectsFile = path.resolve(process.cwd(), 'public/_redirects');
+      if (fs.existsSync(redirectsFile)) {
+        const lines = fs.readFileSync(redirectsFile, 'utf-8').split(/\r?\n/);
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed || trimmed.startsWith('#')) continue;
+          const parts = trimmed.split(/\s+/);
+          if (parts.length >= 2 && parts[0] === urlPath) {
+            const status = parts[2] ? Number(parts[2]) : 302;
+            res.writeHead(status, { Location: parts[1] });
+            res.end();
+            return;
+          }
+        }
+      }
+      next();
+    });
+  };
+
+  return {
+    name: 'cloudflare-redirects-dev',
+    configureServer(/** @type {import('vite').ViteDevServer} */ server) {
+      applyRedirects(server.middlewares);
+    },
+    configurePreviewServer(/** @type {import('vite').PreviewServer} */ server) {
+      applyRedirects(server.middlewares);
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://realtotpgenerator.com',
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), cloudflareRedirectsDevPlugin()],
   },
   integrations: [
     sitemap({

@@ -162,6 +162,28 @@ const { t, lang = "en" } = Astro.props;
               Store multiple 2FA secrets directly in your browser's private localStorage with zero server transmission.
             </p>
           </a>
+          {lang === "en" && (
+            <>
+              <a href="/en/blog/best-authenticator-apps/" class="group block rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-all hover:border-[var(--border-soft)] hover:bg-[var(--border-soft)]/20">
+                <span class="mb-1 block text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">App Comparison</span>
+                <span class="font-medium text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                  Best 2FA Authenticator Apps &amp; Password Managers
+                </span>
+                <p class="mt-1 text-xs text-[var(--text-secondary)]">
+                  Compare 1Password, Bitwarden, Proton Pass, Google &amp; Microsoft Authenticator, and YubiKey.
+                </p>
+              </a>
+              <a href="/en/blog/danhersam-totp-alternative/" class="group block rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-all hover:border-[var(--border-soft)] hover:bg-[var(--border-soft)]/20">
+                <span class="mb-1 block text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Browser Tools</span>
+                <span class="font-medium text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                  Safe Danhersam &amp; 2FA.live Alternatives
+                </span>
+                <p class="mt-1 text-xs text-[var(--text-secondary)]">
+                  See how client-side Web Crypto TOTP generators compare on privacy, QR scanning, and SHA-256/512 support.
+                </p>
+              </a>
+            </>
+          )}
         </div>
       </div>
     </div>
