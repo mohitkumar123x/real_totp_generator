@@ -16,7 +16,7 @@ const { t, lang = "en" } = Astro.props;
         <span class="text-[var(--border)]">&bull;</span>
         <a href="#vault" class="rounded-[var(--radius-sm)] px-2 py-1 text-[var(--text-primary)] hover:bg-[var(--border-soft)] no-underline">Encrypted Vault</a>
         <span class="text-[var(--border)]">&bull;</span>
-        <a href={`/${lang}/blog/#featured`} class="rounded-[var(--radius-sm)] px-2 py-1 text-[var(--text-primary)] hover:bg-[var(--border-soft)] no-underline">TOTP vs SMS Guide &rarr;</a>
+        <a href={lang === "en" ? "/en/blog/totp-vs-sms-2fa/" : `/${lang}/blog/#featured`} class="rounded-[var(--radius-sm)] px-2 py-1 text-[var(--text-primary)] hover:bg-[var(--border-soft)] no-underline">TOTP vs SMS Guide &rarr;</a>
         <span class="text-[var(--border)]">&bull;</span>
         <a href="#faq" class="rounded-[var(--radius-sm)] px-2 py-1 text-[var(--text-primary)] hover:bg-[var(--border-soft)] no-underline">2FA FAQs</a>
       </nav>
@@ -42,7 +42,7 @@ const { t, lang = "en" } = Astro.props;
       <div class="mb-6 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-sm" data-animate="fade-up">
         <span class="font-semibold text-[var(--text-primary)]">In-Depth Comparison:</span>
         <span class="text-[var(--text-secondary)] ml-1">Read our full security analysis on why SMS verification is vulnerable to SIM swap attacks in our guide:</span>
-        <a href={`/${lang}/blog/#featured`} class="font-medium text-[var(--accent)] hover:underline ml-1 inline-flex items-center gap-1">
+        <a href={lang === "en" ? "/en/blog/totp-vs-sms-2fa/" : `/${lang}/blog/#featured`} class="font-medium text-[var(--accent)] hover:underline ml-1 inline-flex items-center gap-1">
           TOTP vs SMS: Why SMS 2FA Puts Your Accounts at Risk &rarr;
         </a>
       </div>
@@ -126,7 +126,7 @@ const { t, lang = "en" } = Astro.props;
           </a>
         </div>
         <div class="grid gap-4 sm:grid-cols-2">
-          <a href={`/${lang}/blog/#featured`} class="group block rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-all hover:border-[var(--border-soft)] hover:bg-[var(--border-soft)]/20">
+          <a href={lang === "en" ? "/en/blog/totp-vs-sms-2fa/" : `/${lang}/blog/#featured`} class="group block rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-all hover:border-[var(--border-soft)] hover:bg-[var(--border-soft)]/20">
             <span class="mb-1 block text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Security Comparison</span>
             <span class="font-medium text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
               TOTP vs SMS: Complete Security Breakdown
@@ -135,7 +135,7 @@ const { t, lang = "en" } = Astro.props;
               Understand SIM swapping risks, SS7 network vulnerabilities, and why offline tokens protect accounts better.
             </p>
           </a>
-          <a href={`/${lang}/blog/#guide`} class="group block rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-all hover:border-[var(--border-soft)] hover:bg-[var(--border-soft)]/20">
+          <a href={lang === "en" ? "/en/blog/how-to-setup-2fa/" : `/${lang}/blog/#guide`} class="group block rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-all hover:border-[var(--border-soft)] hover:bg-[var(--border-soft)]/20">
             <span class="mb-1 block text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">Tutorial</span>
             <span class="font-medium text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
               Step-by-Step 2FA Setup Walkthrough
@@ -144,7 +144,7 @@ const { t, lang = "en" } = Astro.props;
               Learn how to securely extract Base32 keys, scan setup QR codes, and test one-time passwords.
             </p>
           </a>
-          <a href={`/${lang}/blog/#how-it-works`} class="group block rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-all hover:border-[var(--border-soft)] hover:bg-[var(--border-soft)]/20">
+          <a href={lang === "en" ? "/en/blog/how-totp-works-rfc-6238/" : `/${lang}/blog/#how-it-works`} class="group block rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-4 no-underline transition-all hover:border-[var(--border-soft)] hover:bg-[var(--border-soft)]/20">
             <span class="mb-1 block text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">RFC 6238 Deep Dive</span>
             <span class="font-medium text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
               How Time-Based One-Time Passwords Work
