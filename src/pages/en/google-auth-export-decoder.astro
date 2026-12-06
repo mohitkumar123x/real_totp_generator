@@ -11,6 +11,21 @@ const t = useTranslations(currentLang);
 const pageTitle = "Google Authenticator Export Decoder — Extract Base32 Secrets Online";
 const pageDescription = "Decode Google Authenticator transfer QR codes (otpauth-migration://) locally in your browser to extract Base32 secret keys and individual 2FA QR codes.";
 const pageUrl = "https://realtotpgenerator.com/en/google-auth-export-decoder/";
+
+const faqList = [
+  {
+    q: "How do I export 2FA secrets from Google Authenticator to a PC?",
+    a: "Open Google Authenticator on your phone, tap the menu → Transfer accounts → Export accounts, and select the accounts you want to move. Take a screenshot or display the transfer QR code, then upload or paste it here to extract every Base32 secret key on your PC."
+  },
+  {
+    q: "Can this decode multi-account export QR codes?",
+    a: "Yes. Google Authenticator packs up to 10 accounts per transfer QR code inside a Protocol Buffers payload. This decoder unpacks all accounts at once and generates an individual scannable QR code and Base32 key for each one."
+  },
+  {
+    q: "Are my exported 2FA secrets ever sent to a server?",
+    a: "No. Base64 decoding, Protocol Buffers parsing, Base32 encoding, and individual QR code rendering all happen 100% locally in your browser's memory with zero network requests."
+  }
+];
 ---
 
 <Layout
@@ -26,6 +41,7 @@ const pageUrl = "https://realtotpgenerator.com/en/google-auth-export-decoder/";
     { name: "Google Auth Export Decoder", item: pageUrl }
   ]}
   isWebApplication={true}
+  faqList={faqList}
 >
   <Navbar lang={currentLang} t={t} />
 
@@ -96,6 +112,43 @@ const pageUrl = "https://realtotpgenerator.com/en/google-auth-export-decoder/";
           </p>
 
           <div id="export-results" class="mt-6 space-y-4"></div>
+        </div>
+
+        <!-- Below-the-Fold Technical Reference & FAQ -->
+        <div class="mt-12 space-y-8 border-t border-[var(--border)] pt-10">
+          <div>
+            <h2 class="font-heading mb-3 text-xl text-[var(--text-primary)]">How Google Authenticator Exports Work</h2>
+            <p class="mb-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+              When you tap <strong>Transfer accounts &rarr; Export accounts</strong> in Google Authenticator, the app bundles your selected 2FA keys into a binary Protocol Buffers (<code class="font-mono text-xs">MigrationPayload</code>) message, Base64-encodes it, and wraps it in an <code class="font-mono text-xs">otpauth-migration://offline?data=...</code> QR code. Most other password managers and desktop tools cannot read that batch format directly—this decoder unpacks it 100% client-side into standard Base32 secrets and individual <code class="font-mono text-xs">otpauth://</code> QR codes.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="font-heading mb-3 text-xl text-[var(--text-primary)]">3-Step Migration Checklist</h2>
+            <ol class="list-decimal pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <li><strong>Export from Google Authenticator:</strong> Select up to 10 accounts per QR code and upload or paste the export QR image above.</li>
+              <li><strong>Import into a Cross-Platform Manager:</strong> Scan each generated standalone QR code or paste the Base32 secret into a synced vault (see our{" "}
+                <a href="/en/blog/best-authenticator-apps/" class="font-medium text-[var(--accent)] hover:underline">Best 2FA Authenticator Apps &amp; Password Managers</a> comparison).</li>
+              <li><strong>Verify &amp; Clean Up:</strong> Confirm the 6-digit codes match before removing accounts from your old device, and delete any temporary export screenshots.</li>
+            </ol>
+            <p class="mt-4 text-xs text-[var(--text-secondary)]">
+              <a href="/en/blog/export-google-authenticator-codes/" class="font-medium text-[var(--accent)] no-underline hover:underline">
+                Read the full step-by-step Google Authenticator Export Guide &rarr;
+              </a>
+            </p>
+          </div>
+
+          <div>
+            <h2 class="font-heading mb-4 text-xl text-[var(--text-primary)]">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+              {faqList.map((item) => (
+                <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
+                  <h3 class="text-sm font-semibold text-[var(--text-primary)] mb-1.5">{item.q}</h3>
+                  <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <!-- Related 2FA Tools -->

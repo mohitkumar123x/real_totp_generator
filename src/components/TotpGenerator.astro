@@ -55,14 +55,14 @@ const { lang = "en", t = (k: string) => k } = Astro.props;
       <div class="mb-6 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-card)]">
         <div class="mb-2 flex items-center justify-between">
           <label for="secret-input" class="text-sm font-medium text-[var(--text-primary)]">
-            Secret Key <span class="text-[var(--text-muted)]">(Base32)</span>
+            {t("generator.secret.label")}
           </label>
           <button
             type="button"
             id="btn-demo-secret"
             class="text-xs font-medium text-[var(--accent)] hover:underline cursor-pointer"
           >
-            Try Demo Key
+            {lang === "nl" ? "Demosleutel proberen" : "Try Demo Key"}
           </button>
         </div>
         <input
@@ -86,8 +86,8 @@ const { lang = "en", t = (k: string) => k } = Astro.props;
           <div>
             <label for="digits-select" class="mb-1 block text-xs font-medium text-[var(--text-muted)]">{t("generator.digits")}</label>
             <select id="digits-select" class="h-9 w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none">
-              <option value="6" selected>6 Digits</option>
-              <option value="8">8 Digits</option>
+              <option value="6" selected>{lang === "nl" ? "6 cijfers" : "6 Digits"}</option>
+              <option value="8">{lang === "nl" ? "8 cijfers" : "8 Digits"}</option>
             </select>
           </div>
         </div>
@@ -109,7 +109,7 @@ const { lang = "en", t = (k: string) => k } = Astro.props;
             <input
               type="text"
               id="label-input"
-              placeholder="e.g. GitHub, AWS"
+              placeholder={lang === "nl" ? "bijv. GitHub, AWS" : "e.g. GitHub, AWS"}
               class="h-9 w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-faint)] focus:border-[var(--accent)] focus:outline-none"
             />
           </div>

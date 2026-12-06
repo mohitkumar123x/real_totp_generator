@@ -11,6 +11,21 @@ const t = useTranslations(currentLang);
 const pageTitle = "otpauth:// URI & 2FA QR Code Generator — Download PNG";
 const pageDescription = "Turn any Base32 secret key, issuer, and account label into a standard scannable otpauth:// 2FA QR code and downloadable PNG — 100% client-side.";
 const pageUrl = "https://realtotpgenerator.com/en/otpauth-qr-generator/";
+
+const faqList = [
+  {
+    q: "What is an otpauth:// URI?",
+    a: "An otpauth:// URI is the standard Key URI format used by authenticator apps to provision 2FA accounts via QR codes. It encodes the token type (totp or hotp), issuer, account label, Base32 secret key, hash algorithm, digit count, and time period."
+  },
+  {
+    q: "Which authenticator apps support SHA-256 or 8-digit TOTP codes?",
+    a: "Password managers and open-source authenticators such as Bitwarden, 1Password, KeePassXC, Aegis, and 2FAS honor custom SHA-256/SHA-512 algorithms and 8-digit codes. Some mobile apps like Google Authenticator silently default to SHA-1 and 6 digits."
+  },
+  {
+    q: "How do I safely back up a generated 2FA QR code?",
+    a: "Download the PNG or save the raw otpauth:// URI in an encrypted password manager, offline encrypted drive, or a printed paper backup stored in a secure physical location—never in unencrypted cloud notes."
+  }
+];
 ---
 
 <Layout
@@ -26,6 +41,7 @@ const pageUrl = "https://realtotpgenerator.com/en/otpauth-qr-generator/";
     { name: "otpauth:// QR Generator", item: pageUrl }
   ]}
   isWebApplication={true}
+  faqList={faqList}
 >
   <Navbar lang={currentLang} t={t} />
 
@@ -66,7 +82,12 @@ const pageUrl = "https://realtotpgenerator.com/en/otpauth-qr-generator/";
           <div class="grid gap-6 md:grid-cols-2">
             <div class="space-y-4">
               <div>
-                <label for="qr-secret" class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">Base32 Secret Key *</label>
+                <div class="mb-1.5 flex items-center justify-between">
+                  <label for="qr-secret" class="text-xs font-medium text-[var(--text-secondary)]">Base32 Secret Key *</label>
+                  <button id="qr-random-secret" type="button" class="text-xs font-medium text-[var(--accent)] hover:underline cursor-pointer">
+                    Random Secret
+                  </button>
+                </div>
                 <input id="qr-secret" type="text" value="JBSWY3DPEHPK3PXP" placeholder="e.g. JBSWY3DPEHPK3PXP" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none" />
               </div>
               <div>
@@ -109,6 +130,9 @@ const pageUrl = "https://realtotpgenerator.com/en/otpauth-qr-generator/";
                 <button id="qr-copy-uri" type="button" class="inline-flex items-center rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--border-soft)]">
                   Copy URI
                 </button>
+                <a id="qr-test-totp" href="/en/#secret=JBSWY3DPEHPK3PXP" class="inline-flex items-center rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-medium text-[var(--accent)] no-underline hover:bg-[var(--border-soft)]">
+                  Test in TOTP Generator &rarr;
+                </a>
               </div>
             </div>
           </div>
@@ -116,6 +140,37 @@ const pageUrl = "https://realtotpgenerator.com/en/otpauth-qr-generator/";
           <div class="mt-5">
             <span class="mb-1 block text-xs text-[var(--text-muted)]">Generated otpauth:// URI</span>
             <code id="qr-uri-output" class="block break-all rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono text-[11px] text-[var(--text-secondary)]"></code>
+          </div>
+        </div>
+
+        <!-- Below-the-Fold Technical Reference & FAQ -->
+        <div class="mt-12 space-y-8 border-t border-[var(--border)] pt-10">
+          <div>
+            <h2 class="font-heading mb-3 text-xl text-[var(--text-primary)]">otpauth:// URI Reference &amp; App Compatibility</h2>
+            <p class="mb-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Every scannable 2FA QR code wraps an <code class="font-mono text-xs">otpauth://totp/</code> URI following the Key URI specification. Understanding each query parameter helps you generate compatible provisioning codes for mobile authenticators, password managers, and hardware tokens:
+            </p>
+            <ul class="list-disc pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <li><code class="font-mono text-xs">secret</code> — The Base32-encoded shared key (e.g. 16–32 characters from <code class="font-mono text-xs">A–Z</code> and <code class="font-mono text-xs">2–7</code>). Use <strong>Random Secret</strong> above to generate a cryptographically random 160-bit key via <code class="font-mono text-xs">crypto.getRandomValues</code>.</li>
+              <li><code class="font-mono text-xs">issuer</code> — The service or organization name displayed above the account label in your authenticator app.</li>
+              <li><code class="font-mono text-xs">algorithm</code> — HMAC digest function (<code class="font-mono text-xs">SHA1</code>, <code class="font-mono text-xs">SHA256</code>, or <code class="font-mono text-xs">SHA512</code>).</li>
+              <li><code class="font-mono text-xs">digits</code> &amp; <code class="font-mono text-xs">period</code> — Code length (<code class="font-mono text-xs">6</code> or <code class="font-mono text-xs">8</code> digits) and rotation interval in seconds (<code class="font-mono text-xs">30</code>s standard or <code class="font-mono text-xs">60</code>s).</li>
+            </ul>
+            <p class="mt-4 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <strong>Compatibility Note:</strong> Some mobile apps (including Google Authenticator) silently ignore custom parameters and default to <code class="font-mono">SHA1</code> and <code class="font-mono">6</code> digits. Password managers such as Bitwarden, 1Password, and KeePassXC honor custom <code class="font-mono">SHA256</code>/<code class="font-mono">SHA512</code> and <code class="font-mono">8</code>-digit settings.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="font-heading mb-4 text-xl text-[var(--text-primary)]">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+              {faqList.map((item) => (
+                <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
+                  <h3 class="text-sm font-semibold text-[var(--text-primary)] mb-1.5">{item.q}</h3>
+                  <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{item.a}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -158,15 +213,28 @@ const pageUrl = "https://realtotpgenerator.com/en/otpauth-qr-generator/";
   const downloadLink = document.getElementById('qr-download') as HTMLAnchorElement;
   const uriOutput = document.getElementById('qr-uri-output') as HTMLElement;
   const copyUriBtn = document.getElementById('qr-copy-uri') as HTMLButtonElement;
+  const randomSecretBtn = document.getElementById('qr-random-secret') as HTMLButtonElement;
+  const testTotpLink = document.getElementById('qr-test-totp') as HTMLAnchorElement;
+
+  const BASE32_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  function generateRandomBase32(length = 32): string {
+    const bytes = new Uint8Array(length);
+    crypto.getRandomValues(bytes);
+    let out = '';
+    for (let i = 0; i < length; i++) {
+      out += BASE32_CHARS[bytes[i] % 32];
+    }
+    return out;
+  }
 
   async function renderQR() {
-    const secret = secretEl.value.trim().replace(/\s+/g, '').toUpperCase();
+    const secret = secretEl.value.trim().replace(/\s+/g, '').toUpperCase() || 'JBSWY3DPEHPK3PXP';
     const issuer = issuerEl.value.trim();
     const account = accountEl.value.trim() || 'Account';
     const label = issuer ? `${encodeURIComponent(issuer)}:${encodeURIComponent(account)}` : encodeURIComponent(account);
 
     const params = new URLSearchParams();
-    params.set('secret', secret || 'JBSWY3DPEHPK3PXP');
+    params.set('secret', secret);
     if (issuer) params.set('issuer', issuer);
     params.set('algorithm', algoEl.value);
     params.set('digits', digitsEl.value);
@@ -174,10 +242,16 @@ const pageUrl = "https://realtotpgenerator.com/en/otpauth-qr-generator/";
 
     const uri = `otpauth://totp/${label}?${params.toString()}`;
     uriOutput.textContent = uri;
+    testTotpLink.href = `/en/#secret=${encodeURIComponent(secret)}`;
 
     await QRCode.toCanvas(canvas, uri, { width: 200, margin: 2 });
     downloadLink.href = canvas.toDataURL('image/png');
   }
+
+  randomSecretBtn.addEventListener('click', () => {
+    secretEl.value = generateRandomBase32(32);
+    renderQR();
+  });
 
   [secretEl, issuerEl, accountEl, algoEl, digitsEl, periodEl].forEach((el) => {
     el.addEventListener('input', renderQR);

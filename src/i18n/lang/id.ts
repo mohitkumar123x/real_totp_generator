@@ -28,7 +28,7 @@ export default {
   "vault.load": "Muat",
   "faq.title": "Pertanyaan yang Sering Diajukan",
   "seo.title": "Pembuat TOTP — Pembuat TOTP Online Gratis | Sesuai RFC 6238",
-  "seo.desc": "Pembuat TOTP online gratis untuk autentikasi dua faktor. Buat kata sandi sekali pakai berbasis waktu dengan pemindaian kode QR, penyimpanan vault, dan penyalinan otomatis. Sesuai RFC 6238. 100% sisi klien, rahasia Anda tidak pernah meninggalkan browser Anda.",
+  "seo.desc": "Pembuat TOTP gratis 100% di browser: kode RFC 6238 6 & 8 digit, pemindai QR instan, dan vault lokal tanpa daftar. Rahasia 2FA Anda tidak pernah keluar dari perangkat.",
   "footer.privacy": "100% sisi klien, privasi utama",
   "faq.q1": "Bagaimana cara membuat kode TOTP?",
   "faq.a1": "Untuk membuat kode TOTP, masukkan kunci rahasia Anda yang dikodekan Base32 di bidang input di atas, pilih algoritma yang diinginkan (SHA-1, SHA-256, atau SHA-512), pilih 6 atau 8 digit, dan klik \\'Buat TOTP\\'. Alat ini akan langsung menghasilkan kata sandi sekali pakai berbasis waktu yang diperbarui setiap 30 detik. Anda juga dapat memindai kode QR dengan kamera atau mengunggah gambar QR untuk mengisi otomatis kunci rahasia.",

@@ -11,6 +11,21 @@ const t = useTranslations(currentLang);
 const pageTitle = "TOTP QR Code Scanner & Reader — Extract 2FA Secret Key Online";
 const pageDescription = "Scan any 2FA QR code with your webcam, upload an image, or paste a screenshot (Ctrl+V) to extract the Base32 secret key and otpauth:// parameters 100% locally.";
 const pageUrl = "https://realtotpgenerator.com/en/totp-qr-scanner/";
+
+const faqList = [
+  {
+    q: "Is it safe to scan a 2FA QR code online?",
+    a: "Yes, when using a 100% client-side scanner like this tool. Your webcam stream, uploaded image, or pasted screenshot is processed strictly in your browser's local memory using HTML5 Canvas and jsQR—nothing is ever uploaded to a server."
+  },
+  {
+    q: "How do I extract a Base32 secret key from a QR screenshot?",
+    a: "Take a screenshot of the 2FA QR code, click anywhere on this page, and press Ctrl+V (or Cmd+V on Mac), or click Upload QR Image. The scanner immediately decodes the otpauth:// URI and displays the Base32 secret key with a one-click Copy button."
+  },
+  {
+    q: "Why does my QR code start with otpauth-migration://?",
+    a: "QR codes starting with otpauth-migration:// are Google Authenticator batch export codes containing multiple accounts encoded in Protocol Buffers. Use our Google Authenticator Export Decoder to unpack each account into its own Base32 secret."
+  }
+];
 ---
 
 <Layout
@@ -26,6 +41,7 @@ const pageUrl = "https://realtotpgenerator.com/en/totp-qr-scanner/";
     { name: "TOTP QR Code Scanner", item: pageUrl }
   ]}
   isWebApplication={true}
+  faqList={faqList}
 >
   <Navbar lang={currentLang} t={t} />
 
@@ -140,6 +156,41 @@ const pageUrl = "https://realtotpgenerator.com/en/totp-qr-scanner/";
                   Decode Google Auth Export &rarr;
                 </a>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Below-the-Fold Technical Reference & FAQ -->
+        <div class="mt-12 space-y-8 border-t border-[var(--border)] pt-10">
+          <div>
+            <h2 class="font-heading mb-3 text-xl text-[var(--text-primary)]">How the Client-Side TOTP QR Scanner Works</h2>
+            <p class="mb-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Two-factor authentication setup QR codes encode a standardized provisioning URI—typically <code class="font-mono text-xs">otpauth://totp/...</code>—containing your Base32 secret key, issuer name, account label, hash algorithm, digit length, and time period. Extracting that raw secret lets you back up your key, verify codes in a password manager, or debug 2FA integrations.
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <li><strong>Capture or Load the QR Code:</strong> Start your device webcam, upload a PNG/JPG/WebP image, or press <code class="font-mono text-xs">Ctrl+V</code> to paste a screenshot directly from your clipboard.</li>
+              <li><strong>Local In-Memory Decoding:</strong> The image is drawn onto an off-screen HTML5 Canvas and decoded locally in browser memory using <code class="font-mono text-xs">jsQR</code>—with zero network requests or server uploads.</li>
+              <li><strong>Copy or Test Immediately:</strong> Copy the extracted Base32 secret key or click <strong>Generate Live Code &rarr;</strong> to verify the 6- or 8-digit TOTP output.</li>
+            </ol>
+          </div>
+
+          <div>
+            <h2 class="font-heading mb-3 text-xl text-[var(--text-primary)]">Supported Formats &amp; Privacy</h2>
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+              This reader parses both standard <code class="font-mono text-xs">otpauth://totp/</code> (time-based) and <code class="font-mono text-xs">otpauth://hotp/</code> (counter-based) URIs, displaying the issuer, account, algorithm (<code class="font-mono text-xs">SHA1</code>, <code class="font-mono text-xs">SHA256</code>, <code class="font-mono text-xs">SHA512</code>), digits, and period. If your QR code was exported from Google Authenticator's "Transfer accounts" menu (<code class="font-mono text-xs">otpauth-migration://</code>), use our dedicated{" "}
+              <a href="/en/google-auth-export-decoder/" class="font-medium text-[var(--accent)] hover:underline">Google Authenticator Export Decoder</a> to unpack all accounts.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="font-heading mb-4 text-xl text-[var(--text-primary)]">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+              {faqList.map((item) => (
+                <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
+                  <h3 class="text-sm font-semibold text-[var(--text-primary)] mb-1.5">{item.q}</h3>
+                  <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{item.a}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

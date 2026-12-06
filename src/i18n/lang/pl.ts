@@ -28,7 +28,7 @@ export default {
   "vault.load": "Załaduj",
   "faq.title": "Najczęściej zadawane pytania",
   "seo.title": "Generator TOTP — Darmowy generator TOTP online | Zgodny z RFC 6238",
-  "seo.desc": "Darmowy generator TOTP online do uwierzytelniania dwuskładnikowego. Generuj hasła jednorazowe oparte na czasie ze skanowaniem kodów QR, przechowywaniem w sejfie i automatycznym kopiowaniem. Zgodny z RFC 6238. 100% po stronie klienta, Twoje tajemnice nigdy nie opuszczają przeglądarki.",
+  "seo.desc": "Darmowy generator TOTP w przeglądarce: 6- i 8-cyfrowe kody RFC 6238, błyskawiczny skaner QR i lokalny sejf bez rejestracji. Twoje sekrety nigdy nie opuszczają urządzenia.",
   "footer.privacy": "100% po stronie klienta, priorytet prywatności",
   "faq.q1": "Jak wygenerować kod TOTP?",
   "faq.a1": "Aby wygenerować kod TOTP, wprowadź swój klucz tajny zakodowany w Base32 w polu powyżej, wybierz preferowany algorytm (SHA-1, SHA-256 lub SHA-512), wybierz 6 lub 8 cyfr i kliknij 'Generuj TOTP'. Narzędzie natychmiast wygeneruje hasło jednorazowe oparte na czasie, które odświeża się co 30 sekund. Możesz również zeskanować kod QR aparatem lub przesłać obraz QR, aby automatycznie wypełnić klucz tajny.",

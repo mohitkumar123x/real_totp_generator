@@ -28,7 +28,7 @@ export default {
   "vault.load": "Load",
   "faq.title": "Frequently Asked Questions",
   "seo.title": "Online TOTP Generator — Instant 2FA Codes & QR Scanner (RFC 6238)",
-  "seo.desc": "Generate RFC 6238 compliant Time-based One-Time Passwords directly in your browser. Features camera QR code scanning, secure local vault, auto-copy, and 100% client-side privacy.",
+  "seo.desc": "Free 100% browser-based 6 & 8-digit RFC 6238 TOTP generator with instant QR scanner, local vault, and zero signup. Your 2FA secrets never leave your device.",
   "footer.privacy": "100% client-side, privacy-first",
   "faq.q1": "How can I generate a TOTP code?",
   "faq.a1": "To generate a TOTP code, enter your Base32-encoded secret key in the input field above, select your preferred algorithm (SHA-1, SHA-256, or SHA-512), choose 6 or 8 digits, and click \'Generate TOTP.\' The tool will instantly produce a time-based one-time password that refreshes every 30 seconds. You can also scan a QR code with your camera or upload a QR image to auto-fill the secret.",

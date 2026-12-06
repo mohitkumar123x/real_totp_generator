@@ -12,7 +12,7 @@ const { lang = "en", t = (k: string) => k } = Astro.props;
   <div class="mx-auto max-w-[1200px] px-6">
     <div class="mx-auto max-w-[640px]" data-animate="fade-up">
       <p class="mb-2 font-[var(--font-mono)] text-xs font-medium uppercase tracking-widest text-[var(--text-muted)]">
-        Vault
+        {t("nav.vault")}
       </p>
       <h2 class="font-heading mb-3 text-2xl tracking-tight text-[var(--text-primary)]">
         {t("vault.title")}

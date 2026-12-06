@@ -1,0 +1,277 @@
+---
+import { useTranslations } from "../../../i18n/utils";
+import Layout from "../../../layouts/Layout.astro";
+import Navbar from "../../../components/Navbar.astro";
+import Permanent2faCallout from "../../../components/Permanent2faCallout.astro";
+import Footer from "../../../components/Footer.astro";
+
+const currentLang = "en";
+const t = useTranslations(currentLang);
+const pageTitle = "How to Export Google Authenticator 2FA Codes (To PC, 1Password & Bitwarden)";
+const pageDescription = "Step-by-step guide to exporting Google Authenticator transfer QR codes, extracting raw Base32 2FA secrets locally in your browser, and moving accounts safely.";
+const pageUrl = "https://realtotpgenerator.com/en/blog/export-google-authenticator-codes/";
+
+const faqList = [
+  {
+    q: "Can I export Google Authenticator codes to a PC or Mac?",
+    a: "Yes. Generate a Transfer accounts export QR code in Google Authenticator on your phone, then upload or scan it with our client-side Google Authenticator Export Decoder to extract every Base32 secret key and standalone otpauth:// QR code on your PC or Mac."
+  },
+  {
+    q: "Why does Google Authenticator only let me export 10 accounts per QR code?",
+    a: "Google Authenticator packs multiple accounts into a single Base64-encoded Protocol Buffers payload inside an otpauth-migration:// QR code. Capping each QR code at 10 accounts keeps the QR density readable by smartphone cameras; if you have more than 10 accounts, the app simply generates multiple sequential QR codes."
+  },
+  {
+    q: "Is it safe to decode a Google Authenticator export QR code online?",
+    a: "It is only safe if the decoder runs 100% client-side in your browser with zero server uploads. Our Google Authenticator Export Decoder parses Base64, Protocol Buffers, and Base32 entirely in local browser memory—no secret keys ever leave your device."
+  },
+  {
+    q: "How do I move Google Authenticator to Bitwarden, 1Password, or Proton Pass?",
+    a: "First unpack your export QR code into individual Base32 secrets or standalone otpauth:// QR codes using our decoder. Then open Bitwarden, 1Password, or Proton Pass on desktop or mobile and either scan the standalone QR code or paste the Base32 secret into the Authenticator Key (TOTP) field."
+  }
+];
+---
+
+<Layout
+  lang={currentLang}
+  title={pageTitle}
+  description={pageDescription}
+  canonical={pageUrl}
+  noindex={false}
+  includeHreflang={false}
+  breadcrumbs={[
+    { name: "Home", item: "https://realtotpgenerator.com/en/" },
+    { name: "Blog", item: "https://realtotpgenerator.com/en/blog/" },
+    { name: "Export Google Authenticator Codes", item: pageUrl }
+  ]}
+  isWebApplication={false}
+  faqList={faqList}
+>
+  <Navbar lang={currentLang} t={t} />
+
+  <!-- Article JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": pageTitle,
+    "description": pageDescription,
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "author": { "@type": "Organization", "name": "TOTP Generator", "url": "https://realtotpgenerator.com" },
+    "publisher": { "@type": "Organization", "name": "TOTP Generator", "url": "https://realtotpgenerator.com" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": pageUrl }
+  })} />
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-[var(--border)] pt-24 pb-16">
+    <div class="mesh-gradient mesh-animate absolute inset-0 opacity-40"></div>
+    <div class="relative mx-auto max-w-[1200px] px-6">
+      <nav class="mb-6 text-xs text-[var(--text-muted)]" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/en/" class="no-underline transition-colors hover:text-[var(--text-secondary)]">Home</a></li>
+          <li><svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></li>
+          <li><a href="/en/blog/" class="no-underline transition-colors hover:text-[var(--text-secondary)]">Blog</a></li>
+          <li><svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></li>
+          <li class="text-[var(--text-secondary)]">Export Google Authenticator Codes</li>
+        </ol>
+      </nav>
+      <div class="mx-auto max-w-[820px]">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="rounded-[var(--radius-pill-category)] bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--accent-deep)]">Migration Guide</span>
+          <span class="text-xs text-[var(--text-faint)]">December 2026</span>
+          <span class="text-xs text-[var(--text-faint)]">6 min read</span>
+        </div>
+        <h1 class="hero-animate font-display mb-4 text-3xl tracking-tight text-[var(--text-primary)] sm:text-4xl" style="--delay: 100ms">
+          {pageTitle}
+        </h1>
+        <p class="hero-animate text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg" style="--delay: 200ms">
+          {pageDescription}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Body -->
+  <section class="py-16">
+    <div class="mx-auto max-w-[1200px] px-6">
+      <div class="mx-auto max-w-[920px]">
+        <article class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-6 sm:p-8 shadow-[var(--shadow-card)] space-y-8" data-animate="fade-up">
+
+          <!-- Direct Answer Box -->
+          <div class="rounded-[var(--radius-md)] border border-[var(--accent)]/30 bg-[var(--accent-soft)]/40 p-5">
+            <span class="mb-1.5 block font-[var(--font-mono)] text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-deep)]">Quick Answer</span>
+            <p class="text-sm leading-relaxed text-[var(--text-primary)]">
+              Google Authenticator exports accounts as a batch <code class="font-mono text-xs">otpauth-migration://</code> QR code (Base64 Protocol Buffers) rather than plain text. You can extract every individual <strong>Base32 secret key</strong> and standard <code class="font-mono text-xs">otpauth://</code> QR code <strong>100% locally in your browser</strong>—without uploading secrets to any server—and import them into PC, 1Password, Bitwarden, or Proton Pass.
+            </p>
+          </div>
+
+          <!-- Step 1 -->
+          <div>
+            <h2 class="font-display mb-3 text-2xl tracking-tight text-[var(--text-primary)]">
+              Step 1: Generate Your Export QR Code in Google Authenticator
+            </h2>
+            <p class="mb-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Before you can extract your 2FA keys or move them to a desktop password manager, you need to generate a transfer QR code from the Google Authenticator mobile app (iOS or Android):
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <li>Open <strong>Google Authenticator</strong> on your phone and tap the <strong>Menu</strong> icon (top-left hamburger) or profile menu.</li>
+              <li>Select <strong>Transfer accounts</strong> &rarr; <strong>Export accounts</strong> and authenticate with Face ID, Touch ID, or your device PIN.</li>
+              <li>Check the accounts you want to export (up to <strong>10 accounts per QR code</strong>) and tap <strong>Next</strong>.</li>
+              <li>Keep the transfer QR code visible on screen. If you have more than 10 accounts, Google Authenticator will display multiple QR codes sequentially—export and decode them one batch at a time.</li>
+            </ol>
+            <p class="mt-4 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-3.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <strong>Android Screenshot Restriction Note:</strong> For security, Android blocks screenshots on the Google Authenticator export screen. To decode on your PC, either display the QR code on your phone and scan it with a trusted desktop webcam, or photograph the screen using a secondary offline device and transfer the image directly via USB.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div>
+            <h2 class="font-display mb-3 text-2xl tracking-tight text-[var(--text-primary)]">
+              Step 2: Why Standard QR Scanners Can't Read It
+            </h2>
+            <p class="mb-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+              A normal 2FA setup QR code contains a simple <code class="font-mono text-xs">otpauth://totp/Issuer:Account?secret=BASE32...</code> URI that any authenticator app understands. By contrast, Google Authenticator's export QR encodes a binary <strong>Protocol Buffers (<code class="font-mono text-xs">MigrationPayload</code>)</strong> message, Base64-encodes it, and wraps it inside an <code class="font-mono text-xs">otpauth-migration://offline?data=...</code> URI.
+            </p>
+            <p class="mb-5 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Most password managers and desktop 2FA tools cannot parse <code class="font-mono text-xs">otpauth-migration://</code> directly. Unpacking that binary payload locally converts each account back into its raw Base32 secret key and a standard, universally readable <code class="font-mono text-xs">otpauth://</code> QR code.
+            </p>
+
+            <!-- Tool CTA Box -->
+            <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg)] p-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">100% Client-Side Tool</span>
+                  <h3 class="text-sm font-semibold text-[var(--text-primary)] mt-0.5">Unpack your Google Authenticator export QR in seconds</h3>
+                  <p class="text-xs text-[var(--text-secondary)] mt-1">Decodes Base64, Protocol Buffers, and Base32 strictly in browser memory—zero server uploads.</p>
+                </div>
+                <a href="/en/google-auth-export-decoder/" class="btn-lift inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-4 py-2.5 text-xs font-medium text-white no-underline transition-opacity hover:opacity-90 dark:bg-white dark:text-black">
+                  Decode Google Authenticator Export QR Locally &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div>
+            <h2 class="font-display mb-3 text-2xl tracking-tight text-[var(--text-primary)]">
+              Step 3: Extract Secrets &amp; Verify Live Codes Locally
+            </h2>
+            <p class="mb-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+              Once you have your export QR image or <code class="font-mono text-xs">otpauth-migration://</code> URI ready, verify every extracted secret before deleting anything from Google Authenticator:
+            </p>
+            <ol class="list-decimal pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <li>Open our <a href="/en/google-auth-export-decoder/" class="font-medium text-[var(--accent)] hover:underline">Google Authenticator Export Decoder</a> and upload the export QR image, paste a screenshot (<code class="font-mono text-xs">Ctrl+V</code>), or paste the raw <code class="font-mono text-xs">otpauth-migration://</code> URI.</li>
+              <li>Review the extracted cards—each account displays its <strong>Issuer</strong>, <strong>Account Name</strong>, <strong>Algorithm / Digits</strong>, raw <strong>Base32 Secret</strong>, and an individual scannable QR code.</li>
+              <li>Copy any Base32 secret and test it in our <a href="/en/" class="font-medium text-[var(--accent)] hover:underline">Online TOTP Generator</a> (<strong>Generate Live Code &rarr;</strong>) to confirm the 6-digit code matches Google Authenticator side by side.</li>
+            </ol>
+          </div>
+
+          <!-- Step 4 -->
+          <div>
+            <h2 class="font-display mb-3 text-2xl tracking-tight text-[var(--text-primary)]">
+              Step 4: Import Into a Cross-Platform 2FA App
+            </h2>
+            <p class="mb-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+              After extracting your secrets, you can import them into a synced password manager or dedicated cross-platform authenticator. If you need a clean downloadable PNG for any single secret, you can also rebuild one with our <a href="/en/otpauth-qr-generator/" class="font-medium text-[var(--accent)] hover:underline">otpauth:// QR Generator</a>.
+            </p>
+
+            <div class="overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border)]">
+              <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-[var(--border)] bg-[var(--bg)]">
+                    <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Destination App</th>
+                    <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Import Method</th>
+                    <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Desktop Sync</th>
+                    <th class="px-4 py-3 font-subheading text-xs uppercase tracking-wider text-[var(--text-muted)]">Encrypted Cloud Backup</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-[var(--border-soft)]">
+                    <td class="px-4 py-3 font-medium text-[var(--text-primary)]">Bitwarden</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Paste Base32 secret or scan standalone <code class="font-mono text-xs">otpauth://</code> QR</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Yes (Win / Mac / Linux / Web)</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Zero-knowledge E2EE</td>
+                  </tr>
+                  <tr class="border-b border-[var(--border-soft)]">
+                    <td class="px-4 py-3 font-medium text-[var(--text-primary)]">1Password</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Scan standalone <code class="font-mono text-xs">otpauth://</code> QR or paste secret into OTP field</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Yes (Win / Mac / Linux / Browser)</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Zero-knowledge E2EE</td>
+                  </tr>
+                  <tr class="border-b border-[var(--border-soft)]">
+                    <td class="px-4 py-3 font-medium text-[var(--text-primary)]">Proton Pass</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Paste Base32 secret or scan standalone <code class="font-mono text-xs">otpauth://</code> QR</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Yes (Win / Mac / Linux / Web)</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">End-to-end encrypted</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium text-[var(--text-primary)]">Ente Auth</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Scan <code class="font-mono text-xs">otpauth://</code> QR, paste Base32, or import JSON/URI</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Yes (Win / Mac / Linux / Web)</td>
+                    <td class="px-4 py-3 text-[var(--text-secondary)]">Open-source E2EE</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="mt-3 text-xs text-[var(--text-secondary)]">
+              Not sure which app fits your workflow? Read our full <a href="/en/blog/best-authenticator-apps/" class="font-medium text-[var(--accent)] hover:underline">Best 2FA Authenticator Apps &amp; Password Managers (2026 Comparison) &rarr;</a>
+            </p>
+          </div>
+
+          <!-- Step 5 -->
+          <div>
+            <h2 class="font-display mb-3 text-2xl tracking-tight text-[var(--text-primary)]">
+              Step 5: Critical Post-Export Security Checklist
+            </h2>
+            <p class="mb-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+              An unencrypted export QR image contains the master keys to every account in that batch. Follow these precautions immediately after migrating:
+            </p>
+            <ul class="list-disc pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <li><strong>Delete export QR screenshots everywhere:</strong> Remove the image from your phone, desktop Downloads folder, and cloud photo trash (Google Photos, iCloud, OneDrive).</li>
+              <li><strong>Verify at least 2 live logins:</strong> Test signing into your most important accounts using the new authenticator app before deleting keys from Google Authenticator.</li>
+              <li><strong>Store recovery codes offline:</strong> Keep single-use backup codes from critical services (email, GitHub, banking) in an encrypted drive or printed offline backup.</li>
+            </ul>
+          </div>
+
+          <!-- Visible FAQs -->
+          <div>
+            <h2 class="font-display mb-4 text-2xl tracking-tight text-[var(--text-primary)]">
+              Frequently Asked Questions
+            </h2>
+            <div class="space-y-4">
+              {faqList.map((item) => (
+                <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg)] p-4">
+                  <h3 class="text-sm font-semibold text-[var(--text-primary)] mb-1.5">{item.q}</h3>
+                  <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <Permanent2faCallout />
+        </article>
+
+        <!-- Related Guides -->
+        <div class="mt-10">
+          <h2 class="font-heading mb-4 text-lg text-[var(--text-primary)]">Related Guides</h2>
+          <div class="grid gap-4 sm:grid-cols-3">
+            <a href="/en/blog/best-authenticator-apps/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">Best 2FA Authenticator Apps</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Compare 1Password, Bitwarden, Proton Pass, and YubiKey.</span>
+            </a>
+            <a href="/en/blog/how-to-setup-2fa/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">How to Set Up 2FA</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">5-step checklist to enable and verify authenticator 2FA.</span>
+            </a>
+            <a href="/en/blog/totp-vs-sms-2fa/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">TOTP vs SMS 2FA</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Why offline authenticator codes beat SMS verification.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer lang={currentLang} t={t} />
+</Layout>
