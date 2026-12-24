@@ -1,0 +1,544 @@
+---
+import { useTranslations } from "../../i18n/utils";
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import ToolSwitcher from "../../components/ToolSwitcher.astro";
+import Permanent2faCallout from "../../components/Permanent2faCallout.astro";
+import Footer from "../../components/Footer.astro";
+
+const currentLang = "en";
+const t = useTranslations(currentLang);
+const pageTitle = "Online TOTP Validator & Debugger — Test 2FA Codes & Clock Drift (RFC 6238)";
+const pageDescription = "Test and verify 6 or 8-digit TOTP 2FA codes against any Base32 secret 100% locally in your browser. Check ±1/±2 clock drift windows and inspect RFC 6238 HMAC output.";
+const pageUrl = "https://realtotpgenerator.com/en/totp-validator/";
+
+const faqList = [
+  {
+    q: "Is it safe to test my TOTP secret key in this validator?",
+    a: "Yes—all Base32 decoding, HMAC-SHA hashing, and code comparisons run 100% client-side in your browser via the Web Crypto API with zero network requests. Still, when debugging backend integrations, we recommend using a dedicated test or demo key rather than a production administrator secret."
+  },
+  {
+    q: "Why does my authenticator app show a different 6-digit code than my server?",
+    a: "Most mismatches come from device or server clock drift exceeding ±30 seconds, or a mismatch in hash algorithm and digit length. While your server may expect SHA-256 or 8 digits, mobile apps like Google Authenticator silently default to SHA-1 and 6 digits."
+  },
+  {
+    q: "How do I test RFC 6238 test vectors?",
+    a: "Enable the Custom Unix Timestamp toggle above, enter the exact Unix epoch timestamp in seconds from the RFC 6238 appendix, choose your algorithm and digits, and expand the RFC 6238 Debug Inspector to compare the counter T, HMAC digest, and truncation offset."
+  }
+];
+---
+
+<Layout
+  lang={currentLang}
+  title={pageTitle}
+  description={pageDescription}
+  canonical={pageUrl}
+  noindex={false}
+  includeHreflang={false}
+  breadcrumbs={[
+    { name: "Home", item: "https://realtotpgenerator.com/en/" },
+    { name: "More Tools", item: "https://realtotpgenerator.com/en/tools/" },
+    { name: "TOTP Validator", item: pageUrl }
+  ]}
+  isWebApplication={true}
+  faqList={faqList}
+>
+  <Navbar lang={currentLang} t={t} />
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-[var(--border)] pt-24 pb-12">
+    <div class="mesh-gradient mesh-animate absolute inset-0 opacity-40"></div>
+    <div class="relative mx-auto max-w-[1200px] px-6">
+      <nav class="mb-6 text-xs text-[var(--text-muted)]" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href="/en/" class="no-underline transition-colors hover:text-[var(--text-secondary)]">Home</a></li>
+          <li><svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></li>
+          <li><a href="/en/tools/" class="no-underline transition-colors hover:text-[var(--text-secondary)]">More Tools</a></li>
+          <li><svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></li>
+          <li class="text-[var(--text-secondary)]">TOTP Validator</li>
+        </ol>
+      </nav>
+      <div class="mx-auto max-w-[760px]">
+        <p class="hero-animate mb-3 font-[var(--font-mono)] text-xs font-medium uppercase tracking-widest text-[var(--text-muted)]" style="--delay: 0ms">
+          100% CLIENT-SIDE 2FA DEBUGGER
+        </p>
+        <h1 class="hero-animate font-display mb-3 text-3xl tracking-tight text-[var(--text-primary)] sm:text-4xl" style="--delay: 100ms">
+          Online TOTP Validator &amp; Debugger
+        </h1>
+        <p class="hero-animate text-base leading-relaxed text-[var(--text-secondary)]" style="--delay: 200ms">
+          Verify 6- or 8-digit TOTP codes, measure clock drift windows, and inspect RFC 6238 HMAC output locally in your browser via the Web Crypto API with zero server uploads.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool Section -->
+  <section class="py-12">
+    <div class="mx-auto max-w-[1200px] px-6">
+      <div class="mx-auto max-w-[760px]">
+        <ToolSwitcher />
+
+        <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-6 shadow-[var(--shadow-card)] space-y-5">
+          <!-- Inputs -->
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <div class="mb-1.5 flex items-center justify-between">
+                <label for="val-secret" class="text-xs font-medium text-[var(--text-secondary)]">Base32 Secret Key *</label>
+                <button id="val-demo-btn" type="button" class="text-xs font-medium text-[var(--accent)] hover:underline cursor-pointer">
+                  Try Demo Key
+                </button>
+              </div>
+              <input
+                id="val-secret"
+                type="text"
+                value="JBSWY3DPEHPK3PXP"
+                placeholder="e.g. JBSWY3DPEHPK3PXP"
+                autocomplete="off"
+                spellcheck="false"
+                class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+              />
+              <p id="val-secret-error" class="mt-1 hidden text-[11px] text-red-600 dark:text-red-400"></p>
+            </div>
+
+            <div>
+              <label for="val-code" class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">TOTP Code to Verify *</label>
+              <div class="flex gap-2">
+                <input
+                  id="val-code"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="8"
+                  placeholder="Enter 6 or 8-digit code"
+                  autocomplete="off"
+                  class="flex-1 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono text-sm tracking-widest text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                />
+                <button id="val-verify-btn" type="button" class="btn-lift rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-black cursor-pointer">
+                  Verify
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parameters Row -->
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div>
+              <label for="val-algo" class="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">Algorithm</label>
+              <select id="val-algo" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text-primary)]">
+                <option value="SHA-1" selected>SHA-1</option>
+                <option value="SHA-256">SHA-256</option>
+                <option value="SHA-512">SHA-512</option>
+              </select>
+            </div>
+            <div>
+              <label for="val-digits" class="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">Digits</label>
+              <select id="val-digits" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text-primary)]">
+                <option value="6" selected>6 Digits</option>
+                <option value="8">8 Digits</option>
+              </select>
+            </div>
+            <div>
+              <label for="val-period" class="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">Period (sec)</label>
+              <input id="val-period" type="number" value="30" min="1" max="120" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text-primary)]" />
+            </div>
+            <div>
+              <label for="val-tolerance" class="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">Clock Drift Tolerance</label>
+              <select id="val-tolerance" class="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text-primary)]">
+                <option value="0">Strict (0)</option>
+                <option value="1" selected>&plusmn;1 Step (&plusmn;30s)</option>
+                <option value="2">&plusmn;2 Steps (&plusmn;60s)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Custom Unix Timestamp Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+            <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
+              <input id="val-custom-time-toggle" type="checkbox" class="rounded border-[var(--border)] accent-[var(--accent)]" />
+              <span>Use Custom Unix Timestamp (seconds)</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                id="val-custom-time"
+                type="number"
+                disabled
+                placeholder="e.g. 1234567890"
+                class="w-40 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)] disabled:opacity-50"
+              />
+              <span id="val-live-clock" class="font-mono text-[11px] text-[var(--text-muted)]"></span>
+            </div>
+          </div>
+
+          <!-- Verification Result Banner -->
+          <div id="val-result-banner" class="hidden rounded-[var(--radius-md)] border p-4 text-xs">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="val-result-badge" class="rounded-[var(--radius-pill)] px-2.5 py-0.5 text-[11px] font-semibold"></span>
+              <span id="val-result-msg" class="font-medium"></span>
+            </div>
+            <p id="val-result-hint" class="mt-1.5 text-[11px] opacity-90"></p>
+          </div>
+
+          <!-- Adjacent Time-Step Preview -->
+          <div>
+            <div class="mb-2 flex items-center justify-between">
+              <span class="text-xs font-medium text-[var(--text-secondary)]">Adjacent Time-Step Preview</span>
+              <span id="val-countdown-label" class="font-mono text-[11px] text-[var(--text-muted)]"></span>
+            </div>
+            <div class="mb-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--border)]">
+              <div id="val-progress-bar" class="h-full bg-[var(--accent)] transition-all duration-300" style="width: 100%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-3 text-center">
+                <span class="block text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Previous (-1)</span>
+                <code id="prev-code" class="mt-1 block font-mono text-base font-bold tracking-widest text-[var(--text-secondary)]">------</code>
+              </div>
+              <div class="rounded-[var(--radius-sm)] border border-[var(--accent)]/50 bg-[var(--bg)] p-3 text-center">
+                <span class="block text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">Current (0)</span>
+                <code id="curr-code" class="mt-1 block font-mono text-base font-bold tracking-widest text-[var(--text-primary)]">------</code>
+              </div>
+              <div class="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-3 text-center">
+                <span class="block text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Next (+1)</span>
+                <code id="next-code" class="mt-1 block font-mono text-base font-bold tracking-widest text-[var(--text-secondary)]">------</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collapsible RFC 6238 Debug Inspector -->
+          <details class="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-3.5">
+            <summary class="cursor-pointer text-xs font-semibold text-[var(--text-primary)] select-none">
+              RFC 6238 Debug Inspector (HMAC &amp; Dynamic Truncation)
+            </summary>
+            <div class="mt-3 grid gap-2.5 text-xs sm:grid-cols-2">
+              <div class="rounded border border-[var(--border-soft)] bg-[var(--bg-elevated)] p-2.5">
+                <span class="block text-[10px] uppercase text-[var(--text-muted)]">Unix Timestamp (s)</span>
+                <code id="dbg-unix" class="font-mono text-[11px] text-[var(--text-primary)]">—</code>
+              </div>
+              <div class="rounded border border-[var(--border-soft)] bg-[var(--bg-elevated)] p-2.5">
+                <span class="block text-[10px] uppercase text-[var(--text-muted)]">Time Counter T (Dec / 8-byte Hex)</span>
+                <code id="dbg-counter" class="font-mono text-[11px] text-[var(--text-primary)] break-all">—</code>
+              </div>
+              <div class="rounded border border-[var(--border-soft)] bg-[var(--bg-elevated)] p-2.5 sm:col-span-2">
+                <span class="block text-[10px] uppercase text-[var(--text-muted)]">Decoded Secret (Hex)</span>
+                <code id="dbg-secret-hex" class="font-mono text-[11px] text-[var(--text-primary)] break-all">—</code>
+              </div>
+              <div class="rounded border border-[var(--border-soft)] bg-[var(--bg-elevated)] p-2.5 sm:col-span-2">
+                <span class="block text-[10px] uppercase text-[var(--text-muted)]">HMAC Digest (Hex)</span>
+                <code id="dbg-hmac" class="font-mono text-[11px] text-[var(--text-primary)] break-all">—</code>
+              </div>
+              <div class="rounded border border-[var(--border-soft)] bg-[var(--bg-elevated)] p-2.5 sm:col-span-2">
+                <span class="block text-[10px] uppercase text-[var(--text-muted)]">Dynamic Truncation Offset</span>
+                <code id="dbg-offset" class="font-mono text-[11px] text-[var(--text-primary)]">—</code>
+              </div>
+            </div>
+          </details>
+
+          <!-- Quick Action Links -->
+          <div class="flex flex-wrap items-center gap-3 border-t border-[var(--border-soft)] pt-4">
+            <a id="val-open-generator" href="/en/#secret=JBSWY3DPEHPK3PXP" class="btn-lift inline-flex items-center rounded-[var(--radius-pill)] bg-[var(--color-ink)] px-4 py-2 text-xs font-medium text-white no-underline hover:opacity-90 dark:bg-white dark:text-black">
+              Open in Live Generator &rarr;
+            </a>
+            <a href="/en/otpauth-qr-generator/" class="inline-flex items-center rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] no-underline hover:bg-[var(--border-soft)]">
+              Build QR Code &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Below-the-Fold SEO Content & FAQs -->
+        <div class="mt-12 space-y-8 border-t border-[var(--border)] pt-10">
+          <div>
+            <h2 class="font-heading mb-3 text-xl text-[var(--text-primary)]">How TOTP Validation &amp; Clock Drift Tolerance Work</h2>
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+              When an authentication server verifies a user's 6- or 8-digit TOTP token, it calculates the current integer time step <code class="font-mono text-xs">T = Math.floor(unixSeconds / period)</code> (using a default 30-second period) and hashes it with the shared Base32 secret via HMAC. Because mobile devices can drift a few seconds behind NTP time—and users often submit a code right as the 30-second window rolls over—well-configured servers accept adjacent windows (<code class="font-mono text-xs">&plusmn;1</code> step or <code class="font-mono text-xs">&plusmn;2</code> steps) to absorb minor clock skew and network latency.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="font-heading mb-3 text-xl text-[var(--text-primary)]">4 Common Reasons a TOTP Code Fails Validation</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <li><strong>Device or server clock skew:</strong> If a phone or virtual machine is more than 30–60 seconds off accurate UTC/NTP time, valid codes shift into an unaccepted window.</li>
+              <li><strong>Base32 typos or padding errors:</strong> Standard RFC 4648 Base32 only permits <code class="font-mono text-xs">A–Z</code> and <code class="font-mono text-xs">2–7</code>. Confusing <code class="font-mono text-xs">0</code>/<code class="font-mono text-xs">O</code>, <code class="font-mono text-xs">1</code>/<code class="font-mono text-xs">I</code>, or <code class="font-mono text-xs">8</code>/<code class="font-mono text-xs">B</code>—or passing raw UTF-8 or Hex bytes directly—breaks HMAC output.</li>
+              <li><strong>Algorithm or digit mismatch:</strong> A backend expecting <code class="font-mono text-xs">SHA-256</code> or <code class="font-mono text-xs">8</code> digits will reject codes from mobile apps (such as Google Authenticator) that silently default to <code class="font-mono text-xs">SHA-1</code> and <code class="font-mono text-xs">6</code> digits.</li>
+              <li><strong>Expired or reused code:</strong> Submitting a code across a 30-second boundary without <code class="font-mono text-xs">&plusmn;1</code> tolerance, or replaying a previously used code against a replay-protected server.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="font-heading mb-3 text-xl text-[var(--text-primary)]">Debugging Backend 2FA Implementations</h2>
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+              When integrating libraries like <code class="font-mono text-xs">otplib</code>, <code class="font-mono text-xs">speakeasy</code>, <code class="font-mono text-xs">pyotp</code>, or writing a custom RFC 6238 verifier, enable the <strong>Custom Unix Timestamp</strong> toggle and expand the <strong>RFC 6238 Debug Inspector</strong> above. Comparing your server's intermediate 8-byte counter, decoded secret hex, and HMAC digest byte-for-byte makes it easy to isolate endianness or truncation bugs. For a visual breakdown of the math, see{" "}
+              <a href="/en/blog/how-totp-works-rfc-6238/" class="font-medium text-[var(--accent)] hover:underline">How TOTP Works (RFC 6238)</a>.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="font-heading mb-4 text-xl text-[var(--text-primary)]">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+              {faqList.map((item) => (
+                <div class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
+                  <h3 class="text-sm font-semibold text-[var(--text-primary)] mb-1.5">{item.q}</h3>
+                  <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Related 2FA Tools -->
+        <div class="mt-10">
+          <h2 class="font-heading mb-4 text-lg text-[var(--text-primary)]">Related 2FA Tools</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <a href="/en/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">Online TOTP Generator</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Generate live 6/8-digit codes with auto-copy and local vault.</span>
+            </a>
+            <a href="/en/totp-qr-scanner/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">TOTP QR Code Scanner</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Extract Base32 secrets from webcam or QR screenshots.</span>
+            </a>
+            <a href="/en/otpauth-qr-generator/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">otpauth:// QR Generator</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Build &amp; download scannable 2FA QR codes as PNG.</span>
+            </a>
+            <a href="/en/google-auth-export-decoder/" class="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 no-underline hover:border-[var(--accent)]/60">
+              <span class="block text-sm font-semibold text-[var(--text-primary)]">Google Auth Export Decoder</span>
+              <span class="mt-1 block text-xs text-[var(--text-secondary)]">Extract Base32 keys from otpauth-migration:// QR codes.</span>
+            </a>
+          </div>
+          <Permanent2faCallout />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer lang={currentLang} t={t} />
+</Layout>
+
+<script>
+  const secretEl = document.getElementById('val-secret') as HTMLInputElement;
+  const secretErrEl = document.getElementById('val-secret-error') as HTMLParagraphElement;
+  const demoBtn = document.getElementById('val-demo-btn') as HTMLButtonElement;
+  const codeEl = document.getElementById('val-code') as HTMLInputElement;
+  const verifyBtn = document.getElementById('val-verify-btn') as HTMLButtonElement;
+  const algoEl = document.getElementById('val-algo') as HTMLSelectElement;
+  const digitsEl = document.getElementById('val-digits') as HTMLSelectElement;
+  const periodEl = document.getElementById('val-period') as HTMLInputElement;
+  const toleranceEl = document.getElementById('val-tolerance') as HTMLSelectElement;
+  const customToggle = document.getElementById('val-custom-time-toggle') as HTMLInputElement;
+  const customTimeEl = document.getElementById('val-custom-time') as HTMLInputElement;
+  const liveClockEl = document.getElementById('val-live-clock') as HTMLSpanElement;
+
+  const bannerEl = document.getElementById('val-result-banner') as HTMLDivElement;
+  const badgeEl = document.getElementById('val-result-badge') as HTMLSpanElement;
+  const msgEl = document.getElementById('val-result-msg') as HTMLSpanElement;
+  const hintEl = document.getElementById('val-result-hint') as HTMLParagraphElement;
+
+  const prevCodeEl = document.getElementById('prev-code') as HTMLElement;
+  const currCodeEl = document.getElementById('curr-code') as HTMLElement;
+  const nextCodeEl = document.getElementById('next-code') as HTMLElement;
+  const countdownEl = document.getElementById('val-countdown-label') as HTMLSpanElement;
+  const progressBarEl = document.getElementById('val-progress-bar') as HTMLDivElement;
+
+  const dbgUnixEl = document.getElementById('dbg-unix') as HTMLElement;
+  const dbgCounterEl = document.getElementById('dbg-counter') as HTMLElement;
+  const dbgSecretHexEl = document.getElementById('dbg-secret-hex') as HTMLElement;
+  const dbgHmacEl = document.getElementById('dbg-hmac') as HTMLElement;
+  const dbgOffsetEl = document.getElementById('dbg-offset') as HTMLElement;
+  const openGenLink = document.getElementById('val-open-generator') as HTMLAnchorElement;
+
+  const BASE32_ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
+  function toHex(bytes: Uint8Array): string {
+    return Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function validateAndDecodeBase32(raw: string): { valid: boolean; bytes: Uint8Array; invalidChars: string[]; clean: string } {
+    const clean = raw.trim().replace(/\s+/g, '').replace(/=+$/, '').toUpperCase();
+    const invalidMatch = clean.match(/[^A-Z2-7]/g);
+    if (!clean) {
+      return { valid: false, bytes: new Uint8Array(0), invalidChars: [], clean };
+    }
+    if (invalidMatch) {
+      return { valid: false, bytes: new Uint8Array(0), invalidChars: Array.from(new Set(invalidMatch)), clean };
+    }
+    let bits = 0;
+    let value = 0;
+    const out: number[] = [];
+    for (let i = 0; i < clean.length; i++) {
+      const idx = BASE32_ALPHA.indexOf(clean[i]);
+      value = (value << 5) | idx;
+      bits += 5;
+      if (bits >= 8) {
+        out.push((value >>> (bits - 8)) & 0xff);
+        bits -= 8;
+      }
+    }
+    return { valid: true, bytes: new Uint8Array(out), invalidChars: [], clean };
+  }
+
+  async function computeStep(secretBytes: Uint8Array, counter: number, algo: string, digits: number) {
+    const counterBuf = new ArrayBuffer(8);
+    const view = new DataView(counterBuf);
+    const high = Math.floor(counter / 0x100000000);
+    const low = counter >>> 0;
+    view.setUint32(0, high, false);
+    view.setUint32(4, low, false);
+
+    const key = await crypto.subtle.importKey(
+      'raw',
+      secretBytes as BufferSource,
+      { name: 'HMAC', hash: algo },
+      false,
+      ['sign']
+    );
+    const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, counterBuf));
+    const offset = sig[sig.length - 1] & 0x0f;
+    const binCode =
+      ((sig[offset] & 0x7f) << 24) |
+      ((sig[offset + 1] & 0xff) << 16) |
+      ((sig[offset + 2] & 0xff) << 8) |
+      (sig[offset + 3] & 0xff);
+    const code = String(binCode % Math.pow(10, digits)).padStart(digits, '0');
+    return { code, counterHex: toHex(new Uint8Array(counterBuf)), hmacHex: toHex(sig), offset };
+  }
+
+  function setBanner(kind: 'valid' | 'drift' | 'invalid' | 'hidden', msg = '', hint = '') {
+    if (kind === 'hidden') {
+      bannerEl.classList.add('hidden');
+      return;
+    }
+    bannerEl.classList.remove('hidden', 'border-emerald-500/40', 'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300', 'border-amber-500/40', 'bg-amber-500/10', 'text-amber-700', 'dark:text-amber-300', 'border-red-500/40', 'bg-red-500/10', 'text-red-700', 'dark:text-red-300');
+    badgeEl.classList.remove('bg-emerald-600', 'bg-amber-600', 'bg-red-600', 'text-white');
+
+    if (kind === 'valid') {
+      bannerEl.classList.add('border-emerald-500/40', 'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300');
+      badgeEl.classList.add('bg-emerald-600', 'text-white');
+      badgeEl.textContent = 'Valid (Current Window)';
+    } else if (kind === 'drift') {
+      bannerEl.classList.add('border-amber-500/40', 'bg-amber-500/10', 'text-amber-700', 'dark:text-amber-300');
+      badgeEl.classList.add('bg-amber-600', 'text-white');
+      badgeEl.textContent = 'Valid with Clock Drift';
+    } else {
+      bannerEl.classList.add('border-red-500/40', 'bg-red-500/10', 'text-red-700', 'dark:text-red-300');
+      badgeEl.classList.add('bg-red-600', 'text-white');
+      badgeEl.textContent = 'Invalid Code';
+    }
+    msgEl.textContent = msg;
+    hintEl.textContent = hint;
+  }
+
+  async function updateAll() {
+    const decoded = validateAndDecodeBase32(secretEl.value);
+    if (!decoded.valid) {
+      if (decoded.invalidChars.length > 0) {
+        secretErrEl.textContent = `Invalid Base32 character(s): ${decoded.invalidChars.join(', ')} (only A–Z and 2–7 are valid).`;
+        secretErrEl.classList.remove('hidden');
+      } else {
+        secretErrEl.classList.add('hidden');
+      }
+      prevCodeEl.textContent = '------';
+      currCodeEl.textContent = '------';
+      nextCodeEl.textContent = '------';
+      dbgUnixEl.textContent = '—';
+      dbgCounterEl.textContent = '—';
+      dbgSecretHexEl.textContent = '—';
+      dbgHmacEl.textContent = '—';
+      dbgOffsetEl.textContent = '—';
+      setBanner('hidden');
+      return;
+    }
+
+    secretErrEl.classList.add('hidden');
+    openGenLink.href = `/en/#secret=${encodeURIComponent(decoded.clean)}`;
+
+    const algo = algoEl.value;
+    const digits = parseInt(digitsEl.value, 10) || 6;
+    const period = Math.min(120, Math.max(1, parseInt(periodEl.value, 10) || 30));
+    const tolerance = parseInt(toleranceEl.value, 10) || 0;
+
+    const nowSec = customToggle.checked && customTimeEl.value !== ''
+      ? Math.max(0, Math.floor(Number(customTimeEl.value)))
+      : Math.floor(Date.now() / 1000);
+
+    liveClockEl.textContent = `Unix: ${nowSec}s`;
+    const remaining = period - (nowSec % period);
+    countdownEl.textContent = customToggle.checked ? 'Custom timestamp locked' : `Refreshes in ${remaining}s`;
+    progressBarEl.style.width = `${(remaining / period) * 100}%`;
+
+    const counter = Math.floor(nowSec / period);
+    const [prevRes, currRes, nextRes] = await Promise.all([
+      computeStep(decoded.bytes, counter - 1, algo, digits),
+      computeStep(decoded.bytes, counter, algo, digits),
+      computeStep(decoded.bytes, counter + 1, algo, digits),
+    ]);
+
+    prevCodeEl.textContent = prevRes.code;
+    currCodeEl.textContent = currRes.code;
+    nextCodeEl.textContent = nextRes.code;
+
+    dbgUnixEl.textContent = String(nowSec);
+    dbgCounterEl.textContent = `${counter} (0x${currRes.counterHex})`;
+    dbgSecretHexEl.textContent = toHex(decoded.bytes);
+    dbgHmacEl.textContent = currRes.hmacHex;
+    dbgOffsetEl.textContent = `0x${currRes.offset.toString(16).padStart(2, '0')} (byte index ${currRes.offset})`;
+
+    const inputCode = codeEl.value.trim().replace(/\s+/g, '');
+    if (!inputCode) {
+      setBanner('hidden');
+      return;
+    }
+
+    if (inputCode === currRes.code) {
+      setBanner('valid', `Matches current window (step 0).`, 'Client and server clocks are synchronized.');
+      return;
+    }
+
+    let matchedStep: number | null = null;
+    for (let step = 1; step <= tolerance; step++) {
+      const [minusRes, plusRes] = await Promise.all([
+        computeStep(decoded.bytes, counter - step, algo, digits),
+        computeStep(decoded.bytes, counter + step, algo, digits),
+      ]);
+      if (inputCode === minusRes.code) { matchedStep = -step; break; }
+      if (inputCode === plusRes.code) { matchedStep = step; break; }
+    }
+
+    if (matchedStep !== null) {
+      const sign = matchedStep > 0 ? '+' : '';
+      const secDelta = matchedStep * period;
+      setBanner(
+        'drift',
+        `Matched at ${sign}${matchedStep} step (${sign}${secDelta}s).`,
+        'Your device or server clock is slightly skewed; sync NTP time to avoid login failures.'
+      );
+    } else {
+      setBanner(
+        'invalid',
+        'Code does not match within the selected window.',
+        'Troubleshooting: verify the Base32 secret, hash algorithm (SHA-1 vs SHA-256), digit length (6 vs 8), or clock drift.'
+      );
+    }
+  }
+
+  demoBtn.addEventListener('click', () => {
+    secretEl.value = 'JBSWY3DPEHPK3PXP';
+    updateAll();
+  });
+
+  customToggle.addEventListener('change', () => {
+    customTimeEl.disabled = !customToggle.checked;
+    if (customToggle.checked && !customTimeEl.value) {
+      customTimeEl.value = String(Math.floor(Date.now() / 1000));
+    }
+    updateAll();
+  });
+
+  [secretEl, codeEl, algoEl, digitsEl, periodEl, toleranceEl, customTimeEl].forEach((el) => {
+    el.addEventListener('input', updateAll);
+    el.addEventListener('change', updateAll);
+  });
+  verifyBtn.addEventListener('click', updateAll);
+
+  updateAll();
+  setInterval(() => {
+    if (!customToggle.checked) updateAll();
+  }, 1000);
+</script>

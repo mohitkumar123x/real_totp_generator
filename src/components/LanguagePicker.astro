@@ -12,6 +12,7 @@ const subpath = rawSubpath.startsWith("/") ? rawSubpath : `/${rawSubpath}`;
 const targetPath = subpath === "/" ? "/" : subpath;
 const englishOnlyRoutes = [
   "/tools/",
+  "/totp-validator/",
   "/totp-qr-scanner/",
   "/otpauth-qr-generator/",
   "/google-auth-export-decoder/",
